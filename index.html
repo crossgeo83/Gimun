@@ -2,853 +2,888 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>기문둔갑 평생국 — 구궁도</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>기문둔갑 평생국 & AI 명국풀이</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/korean-lunar-calendar@0.3.6/dist/korean-lunar-calendar.min.js"></script>
 <style>
   :root {
-    --bg: #f6f8fc;
-    --surface: #ffffff;
-    --surface-2: #eef2f9;
-    --text: #182030;
-    --muted: #61708a;
-    --border: #d8e0ee;
-    --accent: #2563eb;
-    --accent-soft: #e6efff;
-    --accent-text: #ffffff;
-    --good: #0f766e;
-    --good-bg: #e6f7f4;
-    --bad: #b91c1c;
-    --bad-bg: #fdecec;
-    --gold: #b45309;
-    --gold-bg: #fef3c7;
-    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    --radius: 16px;
+    color-scheme: light;
+    --good-fg: #15803d; --good-bg: rgba(22,163,74,0.12);
+    --bad-fg: #b91c1c;  --bad-bg: rgba(220,38,38,0.12);
+    --gold-fg: #b45309; --gold-bg: rgba(217,119,6,0.14);
+  }
+  /* ================= 7가지 테마 ================= */
+  body[data-mode="light"][data-theme="blue"]   { --bg:#EAEEF2; --surface:#F9FAFB; --surface-2:#DFE6EC; --border:#BAC6D2; --text:#1E2A36; --text-muted:#546575; --accent:#3B5978; --accent-soft:rgba(59,89,120,0.12);  --accent-fg:#F7F9FB; color-scheme: light; }
+  body[data-mode="light"][data-theme="red"]    { --bg:#F2ECEC; --surface:#FBF9F9; --surface-2:#E8DCDC; --border:#D1BCBC; --text:#381F1F; --text-muted:#735050; --accent:#9E4747; --accent-soft:rgba(158,71,71,0.12);  --accent-fg:#FBF8F8; color-scheme: light; }
+  body[data-mode="light"][data-theme="yellow"] { --bg:#F2EFE4; --surface:#FCFAF5; --surface-2:#E8E2CC; --border:#D1C7A5; --text:#38301B; --text-muted:#736646; --accent:#A6853A; --accent-soft:rgba(166,133,58,0.13); --accent-fg:#FCFAF5; color-scheme: light; }
+  body[data-mode="light"][data-theme="white"]  { --bg:#EFECE6; --surface:#FAF9F5; --surface-2:#E3DFD6; --border:#CBC6BA; --text:#2B2926; --text-muted:#66625A; --accent:#6B665D; --accent-soft:rgba(107,102,93,0.13); --accent-fg:#FAF9F5; color-scheme: light; }
+  body[data-mode="light"][data-theme="black"]  { --bg:#E3E4E6; --surface:#F2F3F4; --surface-2:#D4D6D9; --border:#B0B3B8; --text:#1C1E21; --text-muted:#52565C; --accent:#2C2F33; --accent-soft:rgba(44,47,51,0.12);   --accent-fg:#F2F3F4; color-scheme: light; }
+  body[data-mode="light"][data-theme="green"]  { --bg:#E8EFEA; --surface:#F8FAF9; --surface-2:#DCE6E0; --border:#B5C9BE; --text:#1E332A; --text-muted:#4F6B5E; --accent:#3F6F5A; --accent-soft:rgba(63,111,90,0.12);  --accent-fg:#F6FAF8; color-scheme: light; }
+  body[data-mode="light"][data-theme="purple"] { --bg:#EFEBF2; --surface:#FAF8FB; --surface-2:#E3DCE8; --border:#C8BDD1; --text:#2E2236; --text-muted:#695875; --accent:#6B537A; --accent-soft:rgba(107,83,122,0.12); --accent-fg:#FAF8FB; color-scheme: light; }
+
+  body[data-mode="dark"][data-theme="blue"]   { --bg:#12181F; --surface:#1A232E; --surface-2:#151D26; --border:#2E3E4F; --text:#E1E6EC; --text-muted:#8C9EB0; --accent:#7292B3; --accent-soft:rgba(114,146,179,0.18); --accent-fg:#12181F; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="red"]    { --bg:#1C1313; --surface:#291C1C; --surface-2:#211616; --border:#4A3333; --text:#EDE3E3; --text-muted:#B09292; --accent:#BA7070; --accent-soft:rgba(186,112,112,0.18); --accent-fg:#1C1313; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="yellow"] { --bg:#1A1710; --surface:#262217; --surface-2:#1F1C13; --border:#473F2B; --text:#EDE8DC; --text-muted:#B0A486; --accent:#C4A45C; --accent-soft:rgba(196,164,92,0.18);  --accent-fg:#1A1710; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="white"]  { --bg:#171716; --surface:#222220; --surface-2:#1C1C1A; --border:#3B3A36; --text:#EDEBE6; --text-muted:#ABA79E; --accent:#D1CCC0; --accent-soft:rgba(209,204,192,0.16); --accent-fg:#171716; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="black"]  { --bg:#0E0F11; --surface:#17191C; --surface-2:#121417; --border:#2E3136; --text:#E4E6E8; --text-muted:#9499A1; --accent:#7C828A; --accent-soft:rgba(124,130,138,0.22); --accent-fg:#FFFFFF; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="green"]  { --bg:#121A16; --surface:#1B2621; --surface-2:#151F1A; --border:#2F453B; --text:#E1EAE5; --text-muted:#8EA89B; --accent:#6E9E89; --accent-soft:rgba(110,158,137,0.18); --accent-fg:#121A16; color-scheme: dark; }
+  body[data-mode="dark"][data-theme="purple"] { --bg:#17131A; --surface:#231D29; --surface-2:#1C1721; --border:#3F344A; --text:#EAE3EE; --text-muted:#A695B3; --accent:#9A80AB; --accent-soft:rgba(154,128,171,0.18); --accent-fg:#17131A; color-scheme: dark; }
+  body[data-mode="dark"] {
+    --good-fg: #86efac; --good-bg: rgba(34,197,94,0.18);
+    --bad-fg: #fca5a5;  --bad-bg: rgba(239,68,68,0.18);
+    --gold-fg: #fcd34d; --gold-bg: rgba(245,158,11,0.18);
   }
 
-  /* 다크 모드 */
-  [data-mode="dark"] {
-    --bg: #0f141e;
-    --surface: #182030;
-    --surface-2: #212c42;
-    --text: #eef2f9;
-    --muted: #98a6c0;
-    --border: #2c3a55;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    --good: #2dd4bf;
-    --good-bg: rgba(45, 212, 191, 0.14);
-    --bad: #f87171;
-    --bad-bg: rgba(248, 113, 113, 0.14);
-    --gold: #fbbf24;
-    --gold-bg: rgba(251, 191, 36, 0.14);
-  }
-
-  /* 7색 테마 */
-  [data-theme="ocean"] { --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.14); }
-  [data-theme="sunset"] { --accent: #dc2626; --accent-soft: rgba(220, 38, 38, 0.14); }
-  [data-theme="sun"] { --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.16); }
-  [data-theme="charcoal"] { --accent: #475569; --accent-soft: rgba(71, 85, 105, 0.18); }
-  [data-theme="ivory"] { --accent: #8b7355; --accent-soft: rgba(139, 115, 85, 0.16); }
-  [data-theme="green"] { --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.15); }
-  [data-theme="purple"] { --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, 0.15); }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; overflow-x: hidden; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    transition: background 0.25s, color 0.25s;
-    padding-bottom: 48px;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+    transition: background 0.15s, color 0.15s; accent-color: var(--accent);
+  }
+  .app-container { width: 100%; max-width: 680px; margin: 0 auto; padding: 12px; }
+  @media (min-width: 768px) {
+    .app-container { max-width: 1180px; padding: 18px 22px; }
+    .form-grid { grid-template-columns: 1fr 1fr 1.25fr 1fr; }
   }
 
-  .container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-
+  /* 헤더 */
   header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+    flex-wrap: wrap; gap: 8px;
   }
-  .brand h1 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+  .brand { font-size: 16px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .controls { display: flex; align-items: center; gap: 6px; position: relative; flex-wrap: wrap; }
+  .theme-picker-wrap { position: relative; }
+  .theme-trigger {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .brand p {
-    font-size: 0.82rem;
-    color: var(--muted);
+  .theme-swatch-cur { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 1px solid rgba(128,128,128,0.4); }
+  .theme-popover {
+    display: none; position: absolute; right: 0; top: calc(100% + 6px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px; z-index: 50; box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    grid-template-columns: repeat(4, 1fr); gap: 6px; min-width: 204px;
   }
+  .theme-popover.open { display: grid; }
+  .t-opt {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 4px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; color: var(--text); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .t-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+  .t-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.4); }
+  .btn-icon { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-copy-img { background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-copy-img:disabled { opacity: 0.6; cursor: wait; }
 
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn, select, input[type="text"], input[type="number"], input[type="password"] {
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 11px;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  input:focus, select:focus { border-color: var(--accent); }
-  .btn {
-    cursor: pointer;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
-  }
+  /* API 패널 */
+  #apiPanel { display: none; border-color: var(--accent); background: var(--accent-soft); }
+  #apiPanel.open { display: block; }
+  .api-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .api-row input { flex: 1; min-width: 180px; }
+  .status-msg { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
 
-  /* 메인 레이아웃: 모바일 1열, 태블릿/폴더블 2열 */
-  .main-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 900px) {
-    .main-grid {
-      grid-template-columns: 460px 1fr;
-      align-items: start;
-    }
-    .sticky-col {
-      position: sticky;
-      top: 16px;
-    }
-  }
+  /* 입력 폼 */
+  .saved-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .saved-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+  .saved-chip:hover { border-color: var(--accent); }
+  .saved-del { color: var(--text-muted); font-size: 11px; margin-left: 2px; cursor: pointer; padding: 0 2px; }
 
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .field { display: flex; flex-direction: column; gap: 4px; }
-  .field.full { grid-column: 1 / -1; }
-  .field label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .date-row {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 6px;
-  }
-  .toggle-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    font-size: 0.85rem;
-  }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    cursor: pointer;
-    background: var(--surface-2);
-    font-weight: 600;
-    font-size: 0.82rem;
-  }
-  .pill input { accent-color: var(--accent); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .cal-type-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; font-size: 11.5px; white-space: nowrap; }
+  .cal-type-row label { display: inline-flex; align-items: center; gap: 2px; color: var(--text); font-weight: 600; cursor: pointer; }
+  .cal-type-row label.disabled { opacity: 0.42; cursor: not-allowed; }
 
-  /* 결과 숨김 제어 */
-  #resultSection { display: none; margin-top: 16px; }
-  #resultSection.show { display: block; }
-
-  /* 구궁도 (3x3 낙서구궁) */
-  .palace-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+  input[type="text"], input[type="password"], select, .picker-trigger-btn {
+    width: 100%; max-width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 14px; outline: none;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
   }
-  .badge {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .badge-good { background: var(--good-bg); color: var(--good); }
-  .badge-bad { background: var(--bad-bg); color: var(--bad); }
-  .badge-gold { background: var(--gold-bg); color: var(--gold); }
+  .picker-trigger-btn { display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-family: inherit; }
+  .picker-trigger-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .picker-trigger-btn.empty { color: var(--text-muted); }
+  .picker-trigger-icon { font-size: 13px; color: var(--accent); }
+  input:focus, select:focus, .picker-trigger-btn:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
+  .checks-row { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; padding: 4px 0; font-size: 13px; }
+  .checks-row label { display: flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; font-weight: 500; }
+  .form-btn-row { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 4px; }
+  .btn-submit { flex: 1; background: var(--accent); color: var(--accent-fg); border: none; border-radius: 10px; padding: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .btn-save { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn-ai { background: var(--accent); color: var(--accent-fg); border: none; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  .btn-ai:disabled { opacity: 0.6; cursor: wait; }
+
+  /* 날짜·시간 모달 */
+  .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.48); align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { width: 100%; max-width: 320px; background: var(--surface); color: var(--text); border: 1.5px solid var(--accent); border-radius: 16px; padding: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.32); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+  .modal-title { font-size: 14px; font-weight: 800; color: var(--accent); }
+  .cal-nav { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .cal-nav select { padding: 5px 6px; font-size: 13px; font-weight: 700; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-day { aspect-ratio: 1 / 1; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .cal-day:hover { background: var(--accent-soft); }
+  .cal-day.selected { background: var(--accent); color: var(--accent-fg); font-weight: 800; }
+  .cal-day.empty { pointer-events: none; }
+  .time-picker-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+  .time-col-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: center; margin-bottom: 4px; }
+  .time-scroll-list { height: 184px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+  .time-opt { padding: 6px; border-radius: 6px; border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; }
+  .time-opt.selected { background: var(--accent); color: var(--accent-fg); font-weight: 800; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+  .btn-modal { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+  .btn-modal.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* 결과 영역 */
+  #resultSection { display: none; }
+  #resultSection.visible { display: block; }
+  #captureArea { background: var(--bg); border-radius: 14px; padding: 2px; }
+
+  .profile-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; flex-wrap: wrap; }
+  .profile-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .profile-name { font-size: 16px; font-weight: 800; }
+  .badge-myeong { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
+  .badge-age { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .profile-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .year-switch { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .yr-btn { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* 구궁도 (3x3 낙서구궁 - 화면 넘침 완벽 방지) */
   .gugung-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
   }
   .palace-cell {
     background: var(--surface-2);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 8px;
-    min-height: 122px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .palace-cell:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .palace-cell.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  .palace-cell.is-center {
-    background: linear-gradient(135deg, var(--surface-2), var(--accent-soft));
-  }
-  .palace-cell.is-seung {
-    box-shadow: inset 0 0 0 2px var(--gold);
-  }
-  .cell-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .cell-god {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--accent);
-    text-align: center;
-    margin: 2px 0;
-  }
-  .cell-mid {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    margin: 4px 0;
-  }
-  .cell-star {
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-  .cell-door {
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 6px;
-  }
-  .door-good { background: var(--good-bg); color: var(--good); }
-  .door-bad { background: var(--bad-bg); color: var(--bad); }
-  .door-mid { background: var(--surface); color: var(--muted); }
-  .cell-bot {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-top: 1px dashed var(--border);
-    padding-top: 5px;
-    margin-top: 4px;
-  }
-  .cell-stem {
-    font-size: 0.92rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .cell-num {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .se-tag {
-    position: absolute;
-    top: -8px;
-    right: 6px;
-    background: var(--gold);
-    color: #fff;
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 999px;
-  }
-  .year-tag {
-    position: absolute;
-    top: -8px;
-    left: 6px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 999px;
-  }
-
-  /* 해석 탭 */
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .tab-btn {
-    padding: 7px 12px;
+    border: 1.5px solid var(--border);
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
+    padding: 8px 6px;
+    min-height: 106px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; position: relative; min-width: 0;
+    transition: border-color 0.15s, background 0.15s;
   }
-  .tab-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+  .palace-cell:hover { border-color: var(--accent); }
+  .palace-cell.is-selected { border-color: var(--accent); border-width: 2.5px; background: var(--accent-soft); }
+  .palace-cell.is-se { box-shadow: inset 0 0 0 2px var(--gold-fg); }
+  .palace-cell.is-center { background: var(--surface); }
 
-  .info-box {
-    background: var(--surface-2);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 10px;
-    border-left: 4px solid var(--accent);
-  }
-  .info-box h3 {
-    font-size: 0.96rem;
-    margin-bottom: 6px;
-  }
-  .info-box p, .info-box li {
-    font-size: 0.88rem;
-    color: var(--text);
-  }
-  .info-box ul { padding-left: 18px; margin-top: 4px; }
+  .cell-tag-row { display: flex; gap: 3px; flex-wrap: wrap; position: absolute; top: -8px; right: 5px; }
+  .c-tag { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; color: #fff; line-height: 1.3; }
+  .c-tag.se { background: #b45309; }
+  .c-tag.yr { background: var(--accent); }
 
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+  .cell-top { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--text-muted); gap: 2px; }
+  .cell-god { font-size: 11px; font-weight: 800; color: var(--accent); text-align: center; margin: 2px 0; }
+  .cell-mid { display: flex; justify-content: space-between; align-items: center; gap: 2px; }
+  .cell-star { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .cell-door { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+  .door-good { background: var(--good-bg); color: var(--good-fg); }
+  .door-bad  { background: var(--bad-bg); color: var(--bad-fg); }
+  .door-mid  { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+  .cell-bot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 3px; }
+  .cell-stem { font-size: 12px; font-weight: 800; color: var(--text); }
+  .cell-num  { font-size: 10.5px; font-weight: 700; color: var(--gold-fg); }
+
+  @media (max-width: 420px) {
+    .palace-cell { padding: 7px 4px; min-height: 98px; }
+    .cell-top { font-size: 9.5px; }
+    .cell-star { font-size: 10.5px; }
+    .cell-door { font-size: 9.5px; padding: 1px 4px; }
+    .cell-stem { font-size: 11px; }
   }
 
-  /* 추가 질문창 */
-  .chat-box {
-    margin-top: 14px;
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
+  .selected-palace-bar {
+    margin-top: 10px; padding: 10px 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; font-size: 12.5px;
   }
-  .chat-log {
-    max-height: 220px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .msg {
-    padding: 10px 12px;
-    border-radius: 12px;
-    font-size: 0.86rem;
-    max-width: 92%;
-    white-space: pre-wrap;
-  }
-  .msg.user {
-    align-self: flex-end;
-    background: var(--accent);
-    color: #fff;
-  }
-  .msg.ai {
-    align-self: flex-start;
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .chat-input-row {
-    display: flex;
-    gap: 8px;
-  }
-  .chat-input-row input { flex: 1; }
-  .api-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-top: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .api-row input { flex: 1; min-width: 180px; font-size: 0.78rem; padding: 6px 8px; }
+  .sp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--accent); margin-bottom: 4px; flex-wrap: wrap; gap: 4px; }
+
+  /* 탭 & 리포트 박스 */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+  .tab-btn { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .tab-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .report-box { font-size: 14px; line-height: 1.7; }
+  .report-section { margin-bottom: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; border-left: 3px solid var(--accent); white-space: pre-wrap; }
+  .report-section h4 { font-size: 13px; margin-bottom: 5px; color: var(--accent); }
+
+  .qa-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  .qa-input-row input { flex: 1; }
+  .qa-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .qa-chip { font-size: 12px; padding: 5px 10px; border-radius: 14px; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); cursor: pointer; }
 </style>
 </head>
-<body data-mode="light" data-theme="ocean">
-<div class="container">
+<body data-mode="light" data-theme="blue">
+
+<div class="app-container">
   <header>
-    <div class="brand">
-      <h1>기문둔갑 평생국 (九宮圖)</h1>
-      <p>연·월·일·시 기반 낙서구궁·팔문·구성·팔신·삼기육의 전략 명국</p>
-    </div>
-    <div class="toolbar">
-      <select id="themeSelect" aria-label="색상 테마">
-        <option value="ocean">푸른 바다색</option>
-        <option value="sunset">노을 적색</option>
-        <option value="sun">태양 황색</option>
-        <option value="charcoal">차콜색</option>
-        <option value="ivory">아이보리색</option>
-        <option value="green">초록색</option>
-        <option value="purple">보라색</option>
-      </select>
-      <button class="btn" id="modeToggle">다크 모드</button>
+    <div class="brand">✦ 기문둔갑 평생국</div>
+    <div class="controls">
+      <button class="btn-copy-img" id="btnCopyImg" onclick="copyChartImage()">📸 이미지 복사</button>
+      <div class="theme-picker-wrap">
+        <button class="theme-trigger" onclick="toggleThemePopover()">
+          <span class="theme-swatch-cur"></span>
+          <span id="themeCurName">청</span>
+        </button>
+        <div class="theme-popover" id="themePopover">
+          <button class="t-opt active" data-t="blue"   onclick="setTheme('blue','청')"><span class="t-dot" style="background:#3B5978"></span>청</button>
+          <button class="t-opt"        data-t="red"    onclick="setTheme('red','적')"><span class="t-dot" style="background:#9E4747"></span>적</button>
+          <button class="t-opt"        data-t="yellow" onclick="setTheme('yellow','황')"><span class="t-dot" style="background:#A6853A"></span>황</button>
+          <button class="t-opt"        data-t="white"  onclick="setTheme('white','백')"><span class="t-dot" style="background:#FAF9F5"></span>백</button>
+          <button class="t-opt"        data-t="black"  onclick="setTheme('black','흑')"><span class="t-dot" style="background:#2C2F33"></span>흑</button>
+          <button class="t-opt"        data-t="green"  onclick="setTheme('green','녹')"><span class="t-dot" style="background:#3F6F5A"></span>녹</button>
+          <button class="t-opt"        data-t="purple" onclick="setTheme('purple','자')"><span class="t-dot" style="background:#6B537A"></span>자</button>
+        </div>
+      </div>
+      <button class="btn-icon" onclick="toggleApiPanel()">⚙️ API</button>
+      <button class="btn-icon" id="modeBtn" onclick="toggleMode()">🌙 다크</button>
     </div>
   </header>
 
+  <div class="card" id="apiPanel">
+    <div class="card-title">
+      <span>Gemini API 연결 설정 (무료 티어)</span>
+      <span id="apiBadge" style="font-size:11px; color:var(--text-muted);">미설정</span>
+    </div>
+    <p style="font-size:12px; color:var(--text-muted);">
+      입력한 키는 이 기기의 브라우저(<code>localStorage</code>)에만 저장됩니다.
+    </p>
+    <div class="api-row">
+      <input type="password" id="apiKeyInput" placeholder="AIza... Gemini API 키 입력">
+      <select id="modelSelect" style="max-width:185px;">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (권장)</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+      <button class="btn-ai" onclick="saveApiKey()">저장</button>
+    </div>
+    <div class="status-msg" id="apiStatus"></div>
+  </div>
+
+  <!-- 입력창 (자미두수 앱과 100% 동일) -->
   <div class="card">
+    <div class="saved-bar" id="savedBar" style="display:none;"></div>
     <div class="form-grid">
-      <div class="field">
-        <label for="userName">이름 (선택)</label>
-        <input type="text" id="userName" placeholder="예: 홍길동">
+      <div class="form-group">
+        <label>이름</label>
+        <input type="text" id="inName" placeholder="이름 입력">
       </div>
-      <div class="field">
-        <label for="gender">성별</label>
-        <select id="gender">
-          <option value="남">남 (건명)</option>
-          <option value="여">여 (곤명)</option>
+      <div class="form-group">
+        <label>성별</label>
+        <select id="inGender">
+          <option value="M" selected>남자 (건명 · 乾命)</option>
+          <option value="F">여자 (곤명 · 坤命)</option>
         </select>
       </div>
-      <div class="field full">
-        <label>생년월일</label>
-        <div class="date-row">
-          <input type="number" id="birthYear" placeholder="연 (예: 1983)" min="1900" max="2100">
-          <input type="number" id="birthMonth" placeholder="월 (1~12)" min="1" max="12">
-          <input type="number" id="birthDay" placeholder="일 (1~31)" min="1" max="31">
+      <div class="form-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:nowrap;">
+          <label style="margin:0; white-space:nowrap;">생년월일</label>
+          <div class="cal-type-row">
+            <label><input type="radio" name="calType" value="solar" checked onchange="onCalTypeChange()">양력</label>
+            <label><input type="radio" name="calType" value="lunar" onchange="onCalTypeChange()">음력</label>
+            <label id="leapWrap" class="disabled"><input type="checkbox" id="chkLeap" disabled>윤달</label>
+          </div>
         </div>
+        <input type="hidden" id="inDate" value="">
+        <button type="button" class="picker-trigger-btn empty" id="dateTriggerBtn" onclick="openDateModal()">
+          <span id="dateTriggerText">날짜 선택</span>
+          <span class="picker-trigger-icon">▾</span>
+        </button>
       </div>
-      <div class="field">
-        <label for="birthHour">태어난 시진</label>
-        <select id="birthHour">
-          <option value="unknown">시간 모름 (오시 기준)</option>
-          <option value="0">자시 (23:30~01:29)</option>
-          <option value="1">축시 (01:30~03:29)</option>
-          <option value="2">인시 (03:30~05:29)</option>
-          <option value="3">묘시 (05:30~07:29)</option>
-          <option value="4">진시 (07:30~09:29)</option>
-          <option value="5">사시 (09:30~11:29)</option>
-          <option value="6">오시 (11:30~13:29)</option>
-          <option value="7">미시 (13:30~15:29)</option>
-          <option value="8">신시 (15:30~17:29)</option>
-          <option value="9">유시 (17:30~19:29)</option>
-          <option value="10">술시 (19:30~21:29)</option>
-          <option value="11">해시 (21:30~23:29)</option>
-        </select>
+      <div class="form-group">
+        <label>태어난 시간</label>
+        <input type="hidden" id="inTime" value="">
+        <button type="button" class="picker-trigger-btn empty" id="timeTriggerBtn" onclick="openTimeModal()">
+          <span id="timeTriggerText">시간 선택</span>
+          <span class="picker-trigger-icon">▾</span>
+        </button>
       </div>
-      <div class="field">
-        <label for="targetYear">유년(歲運) 확인 연도</label>
-        <select id="targetYear">
-          <option value="2026">2026년 (병오년)</option>
-          <option value="2027" selected>2027년 (정미년)</option>
-          <option value="2028">2028년 (무신년)</option>
-          <option value="2029">2029년 (기유년)</option>
-          <option value="2030">2030년 (경술년)</option>
-        </select>
+      <div class="checks-row">
+        <label><input type="checkbox" id="chkUnknown" onchange="toggleUnknownTime()"> 시간 모름 (오시 기준)</label>
+        <label><input type="checkbox" id="chkSolar" checked> 진태양시 (-30분)</label>
+        <label><input type="checkbox" id="chkSummer"> 서머타임 (-60분)</label>
+        <label><input type="checkbox" id="chkYaja"> 야자시 적용</label>
       </div>
-      <div class="field full">
-        <div class="toggle-row">
-          <label class="pill"><input type="radio" name="calType" value="solar" checked> 양력</label>
-          <label class="pill"><input type="radio" name="calType" value="lunar"> 음력</label>
-          <label class="pill"><input type="checkbox" id="isLeap"> 윤달</label>
-          <button class="btn btn-primary" id="calcBtn" style="margin-left:auto;">구궁도 세우기</button>
-        </div>
+      <div class="form-btn-row">
+        <button class="btn-submit" onclick="calculateQimen()">기문둔갑 구궁도 보기 & 기본 분석</button>
+        <button type="button" class="btn-save" onclick="saveCurrentProfile()">💾 명식 저장</button>
       </div>
     </div>
   </div>
 
+  <!-- 조회 완료 후 표시되는 결과 영역 -->
   <div id="resultSection">
-    <div class="main-grid">
-      <!-- 좌측: 구궁도 -->
-      <div class="card sticky-col">
-        <div class="palace-header">
-          <div>
-            <h2 id="chartTitle" style="font-size:1.1rem;">기문 명국</h2>
-            <div id="chartSub" style="font-size:0.78rem; color:var(--muted);"></div>
+    <div id="captureArea">
+      <div class="profile-banner">
+        <div>
+          <div class="profile-name-row">
+            <span class="profile-name" id="outName"></span>
+            <span class="badge-myeong" id="outMyeong"></span>
+            <span class="badge-age" id="outAge"></span>
           </div>
-          <span class="badge" id="kukBadge">양둔 1국</span>
+          <div class="profile-meta" id="outMeta"></div>
+        </div>
+        <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>낙서구궁 명국 (팔신 · 구성 · 팔문 · 삼기육의)</span>
+          <span style="font-size:11px; color:var(--text-muted);" id="outYearLabel">선천 명국 기준 (궁 클릭 시 상세)</span>
+        </div>
+        <div class="year-switch">
+          <button class="yr-btn active" onclick="setDisplayYear(0, this)">선천</button>
+          <button class="yr-btn" onclick="setDisplayYear(2027, this)">2027 정미</button>
+          <button class="yr-btn" onclick="setDisplayYear(2028, this)">2028 무신</button>
+          <button class="yr-btn" onclick="setDisplayYear(2029, this)">2029 기유</button>
         </div>
 
         <div class="gugung-grid" id="gugungGrid"></div>
+        <div class="selected-palace-bar" id="selectedPalaceBar"></div>
+      </div>
+    </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; font-size:0.74rem; color:var(--muted);">
-          <span class="badge badge-gold">세궁(나)</span>
-          <span class="badge">유년궁(선택 연도)</span>
-          <span class="badge badge-good">3길문(개·휴·생)</span>
-          <span class="badge badge-bad">흉문(사·경·상)</span>
+    <div class="card">
+      <div class="card-title">
+        <span>기문둔갑 분석 리포트 (2027~2029)</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-icon" id="btnCopyAi" onclick="copyAiReportText()">📋 리포트 복사</button>
+          <button class="btn-ai" id="btnGenAi" onclick="generateAiReport()">✨ 상세 분석 리포트 생성</button>
         </div>
       </div>
-
-      <!-- 우측: 해석 섹션 + 질문창 -->
-      <div class="card">
-        <div class="meta-row" id="summaryBadges"></div>
-
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="tab-overview">명국 총론</button>
-          <button class="tab-btn" data-tab="tab-selected">선택 궁 상세</button>
-          <button class="tab-btn" data-tab="tab-year">유년·방위</button>
-          <button class="tab-btn" data-tab="tab-remedy">개운 처방</button>
-        </div>
-
-        <div class="tab-panel active" id="tab-overview"></div>
-        <div class="tab-panel" id="tab-selected"></div>
-        <div class="tab-panel" id="tab-year"></div>
-        <div class="tab-panel" id="tab-remedy"></div>
-
-        <div class="chat-box">
-          <h3 style="font-size:0.95rem; margin-bottom:8px;">기문둔갑 추가 질문</h3>
-          <div class="chat-log" id="chatLog">
-            <div class="msg ai">구궁도가 완성되면 궁금한 점(예: "이직 방향이 어디가 좋을까요?", "2027년 핵심 전략은?")을 물어보세요.</div>
-          </div>
-          <div class="chat-input-row">
-            <input type="text" id="chatInput" placeholder="질문을 입력하세요...">
-            <button class="btn btn-primary" id="chatSendBtn">질문</button>
-          </div>
-          <div class="api-row">
-            <span>Gemini API 키(선택):</span>
-            <input type="password" id="apiKeyInput" placeholder="비워두면 내장 명국 엔진으로 답변합니다">
-          </div>
-        </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(0, this)">1. 명국 총론</button>
+        <button class="tab-btn" onclick="showTab(1, this)">2. 팔문·구성 핵심</button>
+        <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위(2027~2029)</button>
+        <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
+        <button class="tab-btn" onclick="showTab(4, this)">5. 개운 처방</button>
       </div>
+      <div id="reportContent" class="report-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 커스텀 날짜 모달 -->
+<div class="modal-backdrop" id="dateModal" onclick="if(event.target===this) closeDateModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="dateModalTitle">생년월일 선택 (양력)</span>
+      <button class="btn-icon" onclick="closeDateModal()">닫기</button>
+    </div>
+    <div class="cal-nav">
+      <select id="calYear" style="flex:1.2" onchange="renderCalendarGrid()"></select>
+      <select id="calMonth" style="flex:1" onchange="renderCalendarGrid()"></select>
+    </div>
+    <div class="cal-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+</div>
+
+<!-- 커스텀 시간 모달 -->
+<div class="modal-backdrop" id="timeModal" onclick="if(event.target===this) closeTimeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">태어난 시간 선택</span>
+      <button class="btn-icon" onclick="closeTimeModal()">닫기</button>
+    </div>
+    <div class="time-picker-cols">
+      <div><div class="time-col-label">시 (00~23)</div><div class="time-scroll-list" id="timeHourList"></div></div>
+      <div><div class="time-col-label">분 (00~59)</div><div class="time-scroll-list" id="timeMinList"></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal" onclick="closeTimeModal()">취소</button>
+      <button class="btn-modal primary" onclick="confirmTimeSelection()">확인</button>
     </div>
   </div>
 </div>
 
 <script>
-// ─── 기본 데이터 & 낙서구궁 매핑 ───
-// 3x3 표시 순서: 손(4), 이(9), 곤(2) / 진(3), 중(5), 태(7) / 간(8), 감(1), 건(6)
+const JI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 const PALACE_ORDER = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+const RING_ORDER = [1, 8, 3, 4, 9, 2, 7, 6];
 const PALACE_INFO = {
-  1: { name: "감1궁", dir: "북(北)", elem: "수(水)", meaning: "지혜·유연성·이동·재물 흐름" },
-  2: { name: "곤2궁", dir: "남서(西南)", elem: "토(土)", meaning: "수용·기반·어머니·부동산·안정" },
-  3: { name: "진3궁", dir: "동(東)", elem: "목(木)", meaning: "돌파·시작·추진력·명예" },
-  4: { name: "손4궁", dir: "동남(東南)", elem: "목(木)", meaning: "신용·확장·인맥·문서·거래" },
-  5: { name: "중5궁", dir: "중앙(中)", elem: "토(土)", meaning: "중심·통제·변화축·본원" },
-  6: { name: "건6궁", dir: "북서(西北)", elem: "금(金)", meaning: "결단·권위·리더십·아버지·규율" },
-  7: { name: "태7궁", dir: "서(西)", elem: "금(金)", meaning: "언변·예술·매력·사교·수확" },
-  8: { name: "간8궁", dir: "동북(東北)", elem: "토(土)", meaning: "전환·축적·신중함·결실" },
-  9: { name: "이9궁", dir: "남(南)", elem: "화(火)", meaning: "광명·직관·표현·명성·열정" }
+  1: { name: '감1궁', dir: '북', elem: '수(水)', meaning: '지혜·유연성·이동·재물 흐름' },
+  2: { name: '곤2궁', dir: '남서', elem: '토(土)', meaning: '수용·기반·부동산·안정' },
+  3: { name: '진3궁', dir: '동', elem: '목(木)', meaning: '돌파·시작·추진력·명예' },
+  4: { name: '손4궁', dir: '동남', elem: '목(木)', meaning: '신용·확장·인맥·문서·거래' },
+  5: { name: '중5궁', dir: '중앙', elem: '토(土)', meaning: '중심·통제·변화축·본원' },
+  6: { name: '건6궁', dir: '북서', elem: '금(金)', meaning: '결단·권위·리더십·규율' },
+  7: { name: '태7궁', dir: '서', elem: '금(金)', meaning: '언변·예술·매력·사교·수확' },
+  8: { name: '간8궁', dir: '동북', elem: '토(土)', meaning: '전환·축적·신중함·결실' },
+  9: { name: '이9궁', dir: '남', elem: '화(火)', meaning: '광명·직관·표현·명성·열정' }
 };
-
 const DOORS = [
-  { name: "휴문", type: "good", desc: "귀인 조력, 휴식, 회복, 부드러운 협상에 유리합니다." },
-  { name: "생문", type: "good", desc: "재물 증식, 사업 확장, 생동감 있는 기회 창출에 최적입니다." },
-  { name: "상문", type: "bad", desc: "경쟁과 충돌, 급한 판단으로 인한 손실을 주의해야 합니다." },
-  { name: "두문", type: "mid", desc: "은둔·연구·내부 정비에 좋으며 무리한 노출은 불리합니다." },
-  { name: "경문(景)", type: "mid", desc: "문서·홍보·명예·아이디어 발현에 힘이 실립니다." },
-  { name: "사문", type: "bad", desc: "정체와 집착이 강하므로 과감한 정리와 비움이 필요합니다." },
-  { name: "경문(驚)", type: "bad", desc: "구설과 예상치 못한 변수를 경계하고 차분히 대응하세요." },
-  { name: "개문", type: "good", desc: "새로운 문이 열리는 기운으로 창업·이직·승진에 강합니다." }
+  { name: '휴문', type: 'good', desc: '귀인 조력, 휴식, 회복, 부드러운 협상에 유리합니다.' },
+  { name: '생문', type: 'good', desc: '재물 증식, 사업 확장, 새로운 기회 창출에 최적입니다.' },
+  { name: '상문', type: 'bad',  desc: '경쟁과 충돌, 급한 판단으로 인한 손실을 주의하세요.' },
+  { name: '두문', type: 'mid',  desc: '은둔·연구·내부 정비에 좋으며 무리한 노출은 불리합니다.' },
+  { name: '경문(景)', type: 'mid', desc: '문서·홍보·명예·아이디어 발현에 힘이 실립니다.' },
+  { name: '사문', type: 'bad',  desc: '정체와 집착이 강하므로 과감한 정리와 비움이 필요합니다.' },
+  { name: '경문(驚)', type: 'bad', desc: '구설과 예상치 못한 변수를 경계하고 차분히 대응하세요.' },
+  { name: '개문', type: 'good', desc: '새로운 문이 열리는 기운으로 창업·이직·승진에 강합니다.' }
 ];
-
 const STARS = [
-  { name: "천봉", desc: "지혜롭고 대담한 승부사 기질" },
-  { name: "천예", desc: "치밀한 분석력과 문제 해결 능력" },
-  { name: "천충", desc: "빠른 실행력과 개척 정신" },
-  { name: "천보", desc: "학문·기획·조언·문화적 재능" },
-  { name: "천금", desc: "중심과 균형을 잡는 조율력" },
-  { name: "천심", desc: "전략적 판단과 치유·관리 능력" },
-  { name: "천주", desc: "날카로운 비판력·설득·독창성" },
-  { name: "천임", desc: "성실한 인내심과 꾸준한 축적" },
-  { name: "천영", desc: "화려한 표현력과 직관적 영감" }
+  { name: '천봉', desc: '지혜롭고 대담한 승부사 기질' },
+  { name: '천예', desc: '치밀한 분석력과 문제 해결 능력' },
+  { name: '천충', desc: '빠른 실행력과 개척 정신' },
+  { name: '천보', desc: '학문·기획·조언·문화적 재능' },
+  { name: '천금', desc: '중심과 균형을 잡는 조율력' },
+  { name: '천심', desc: '전략적 판단과 치유·관리 능력' },
+  { name: '천주', desc: '날카로운 비판력·설득·독창성' },
+  { name: '천임', desc: '성실한 인내심과 꾸준한 축적' },
+  { name: '천영', desc: '화려한 표현력과 직관적 영감' }
 ];
-
-const GODS = ["직부", "등사", "태음", "육합", "백호", "현무", "구지", "구천"];
-const STEMS = ["무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)", "정(丁)", "병(丙)", "을(乙)"];
-const RING_ORDER = [1, 8, 3, 4, 9, 2, 7, 6]; // 외곽 8궁 시계방향
+const GODS = ['직부','등사','태음','육합','백호','현무','구지','구천'];
+const STEMS = ['무(戊)','기(己)','경(庚)','신(辛)','임(壬)','계(癸)','정(丁)','병(丙)','을(乙)'];
 
 let currentChart = null;
+let displayYear = 0;
 let selectedPalace = 1;
+let currentTab = 0;
+let aiReportData = null;
+const STORAGE_KEY = 'qimen_saved_profiles';
 
-// ─── 테마 & 모드 ───
-const themeSelect = document.getElementById("themeSelect");
-const modeToggle = document.getElementById("modeToggle");
-themeSelect.addEventListener("change", () => {
-  document.body.setAttribute("data-theme", themeSelect.value);
-});
-modeToggle.addEventListener("click", () => {
-  const isDark = document.body.getAttribute("data-mode") === "dark";
-  document.body.setAttribute("data-mode", isDark ? "light" : "dark");
-  modeToggle.textContent = isDark ? "다크 모드" : "라이트 모드";
-});
+function calculateQimen() {
+  const name = document.getElementById('inName').value.trim() || '이름없음';
+  const gender = document.getElementById('inGender').value;
+  const dateVal = document.getElementById('inDate').value;
+  const timeVal = document.getElementById('inTime').value;
+  const isUnknown = document.getElementById('chkUnknown').checked;
+  const useSolar = document.getElementById('chkSolar').checked;
+  const useSummer = document.getElementById('chkSummer').checked;
+  const useYaja = document.getElementById('chkYaja').checked;
+  const calType = getCalType();
+  const isLeap = document.getElementById('chkLeap').checked;
 
-// ─── 탭 전환 ───
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-  });
-});
+  if (!dateVal) return alert('생년월일을 선택해 주세요.');
+  if (!isUnknown && !timeVal) return alert('태어난 시간을 선택하거나 [시간 모름]에 체크해 주세요.');
 
-// ─── 기문둔갑 명국 계산 (연·월·일·시 기반 간이 정통 매핑) ───
-function buildChart() {
-  const name = document.getElementById("userName").value.trim() || "내담자";
-  const gender = document.getElementById("gender").value;
-  const y = parseInt(document.getElementById("birthYear").value, 10);
-  const m = parseInt(document.getElementById("birthMonth").value, 10);
-  const d = parseInt(document.getElementById("birthDay").value, 10);
-  const hVal = document.getElementById("birthHour").value;
-  const hourIdx = hVal === "unknown" ? 6 : parseInt(hVal, 10);
-  const targetYear = parseInt(document.getElementById("targetYear").value, 10);
-  const calType = document.querySelector('input[name="calType"]:checked').value;
-  const isLeap = document.getElementById("isLeap").checked;
+  let [rawY, rawM, rawD] = dateVal.split('-').map(Number);
+  let hh = 12, mm = 0;
+  if (!isUnknown && timeVal) [hh, mm] = timeVal.split(':').map(Number);
 
-  if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) {
-    alert("생년월일을 정확히 입력해 주세요.");
-    return;
+  const offsetMin = (useSolar ? 30 : 0) + (useSummer ? 60 : 0);
+  let totalMin = hh * 60 + mm - offsetMin;
+  let dayShift = 0;
+  if (totalMin < 0) { totalMin += 1440; dayShift = -1; }
+  const adjH = Math.floor(totalMin / 60);
+  const adjM = totalMin % 60;
+  const hourJ = isUnknown ? 6 : Math.floor((adjH + 1) / 2) % 12;
+
+  let lunarY = rawY, lunarM = rawM, lunarD = rawD, lunarLeap = isLeap;
+  if (typeof KoreanLunarCalendar !== 'undefined') {
+    const cal = new KoreanLunarCalendar();
+    if (calType === 'solar') {
+      const base = new Date(Date.UTC(rawY, rawM - 1, rawD + dayShift));
+      if (!isUnknown && adjH === 23 && !useYaja) base.setUTCDate(base.getUTCDate() + 1);
+      cal.setSolarDate(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate());
+      const lObj = cal.getLunarCalendar();
+      lunarY = lObj.year; lunarM = lObj.month; lunarD = lObj.day; lunarLeap = lObj.intercalation;
+    } else {
+      const ok = cal.setLunarDate(rawY, rawM, rawD, isLeap);
+      if (!ok) return alert('입력하신 음력 날짜가 올바르지 않습니다.');
+    }
   }
 
-  // 음둔/양둔 판별 (동지~하지 양둔, 하지~동지 음둔 근사)
-  const isYang = (m >= 1 && m <= 6) || (m === 12 && d >= 21);
-  const kukNum = ((y + m + d + hourIdx) % 9) + 1;
-  const kukLabel = `${isYang ? "양둔" : "음둔"} ${kukNum}국`;
+  const korAge = new Date().getFullYear() - rawY + 1;
+  const isYang = (rawM >= 1 && rawM <= 6) || (rawM === 12 && rawD >= 21);
+  const kukNum = ((lunarY + lunarM + lunarD + hourJ) % 9) + 1;
+  const kukLabel = `${isYang ? '양둔' : '음둔'} ${kukNum}국`;
+  const sePalace = ((lunarY + lunarM + lunarD + (gender === 'M' ? 1 : 2)) % 9) + 1;
 
-  // 세궁(世宮) 및 유년궁 산출
-  const sePalace = ((y + m + d + (gender === "남" ? 1 : 2)) % 9) + 1;
-  const yearPalace = ((sePalace + (targetYear - y)) % 9 + 9) % 9 + 1;
-
-  // 각 궁에 팔문·구성·팔신·삼기육의 배치
   const palaces = {};
   PALACE_ORDER.forEach(p => {
     const stemIdx = (p - kukNum + 18) % 9;
-    const starIdx = (p + m + hourIdx) % 9;
+    const starIdx = (p + lunarM + hourJ) % 9;
     const ringIdx = RING_ORDER.indexOf(p);
-
     if (p === 5) {
       palaces[p] = {
-        num: p,
-        ...PALACE_INFO[p],
-        stem: STEMS[stemIdx],
-        star: STARS[4],
-        door: { name: "중궁", type: "mid", desc: "모든 기운이 모이고 갈라지는 중심축입니다." },
-        god: "중앙축",
-        hongkuk: kukNum
+        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[4],
+        door: { name: '중궁', type: 'mid', desc: '모든 기운이 모이고 갈라지는 중심축입니다.' },
+        god: '중앙축', hongkuk: kukNum
       };
     } else {
-      const doorIdx = (ringIdx + d + hourIdx) % 8;
+      const doorIdx = (ringIdx + lunarD + hourJ) % 8;
       const godIdx = (ringIdx + (isYang ? kukNum : -kukNum) + 16) % 8;
       palaces[p] = {
-        num: p,
-        ...PALACE_INFO[p],
-        stem: STEMS[stemIdx],
-        star: STARS[starIdx],
-        door: DOORS[doorIdx],
-        god: GODS[godIdx],
-        hongkuk: ((p + kukNum - 1) % 9) + 1
+        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[starIdx],
+        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1
       };
     }
   });
 
   currentChart = {
-    name, gender, y, m, d,
-    hourText: document.getElementById("birthHour").selectedOptions[0].text,
-    calText: calType === "solar" ? "양력" : (isLeap ? "음력(윤달)" : "음력"),
-    targetYear, isYang, kukNum, kukLabel, sePalace, yearPalace, palaces
+    name, gender, myeongText: gender === 'M' ? '건명 (乾命)' : '곤명 (坤命)',
+    korAge, lunarY, lunarM, lunarD, lunarLeap, isUnknown, adjH, adjM, hourJ,
+    isYang, kukNum, kukLabel, sePalace, palaces
   };
   selectedPalace = sePalace;
+  aiReportData = null;
 
-  renderChart();
-  document.getElementById("resultSection").classList.add("show");
-  document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById('outName').textContent = name;
+  document.getElementById('outMyeong').textContent = currentChart.myeongText;
+  document.getElementById('outAge').textContent = `연제 ${korAge}세`;
+  document.getElementById('outMeta').textContent =
+    `(음) ${lunarY}년 ${lunarM}월 ${lunarD}일${lunarLeap ? ' (윤달)' : ''} · ` +
+    (isUnknown ? '시간 미상(오시 기준)' : `보정 ${String(adjH).padStart(2,'0')}:${String(adjM).padStart(2,'0')} (${JI[hourJ]}시)`);
+  document.getElementById('outKukInfo').textContent = `${kukLabel} · 세궁 ${PALACE_INFO[sePalace].name}`;
+
+  renderGrid();
+  document.getElementById('resultSection').classList.add('visible');
+  renderReport(currentTab);
 }
 
-function renderChart() {
-  const c = currentChart;
-  document.getElementById("chartTitle").textContent = `${c.name} (${c.gender}) 기문 명국`;
-  document.getElementById("chartSub").textContent = `${c.calText} ${c.y}.${c.m}.${c.d} / ${c.hourText}`;
-  document.getElementById("kukBadge").textContent = c.kukLabel;
+function getYearPalace(yr) {
+  if (!currentChart || !yr) return null;
+  return ((currentChart.sePalace + (yr - currentChart.lunarY)) % 9 + 9) % 9 + 1;
+}
 
-  const grid = document.getElementById("gugungGrid");
-  grid.innerHTML = "";
+function setDisplayYear(yr, btn) {
+  displayYear = yr;
+  document.querySelectorAll('.yr-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (currentChart) {
+    if (yr === 0) {
+      selectedPalace = currentChart.sePalace;
+      document.getElementById('outYearLabel').textContent = '선천 명국 기준 (궁 클릭 시 상세)';
+    } else {
+      selectedPalace = getYearPalace(yr);
+      document.getElementById('outYearLabel').textContent = `${yr}년 유년궁 하이라이트`;
+    }
+    renderGrid();
+  }
+}
+
+function renderGrid() {
+  if (!currentChart) return;
+  const c = currentChart;
+  const yrPalace = getYearPalace(displayYear);
+  const grid = document.getElementById('gugungGrid');
+  grid.innerHTML = '';
+
   PALACE_ORDER.forEach(pNum => {
     const p = c.palaces[pNum];
-    const cell = document.createElement("div");
-    const doorClass = p.door.type === "good" ? "door-good" : (p.door.type === "bad" ? "door-bad" : "door-mid");
-    cell.className = "palace-cell" +
-      (pNum === 5 ? " is-center" : "") +
-      (pNum === c.sePalace ? " is-seung" : "") +
-      (pNum === selectedPalace ? " active" : "");
+    const cell = document.createElement('div');
+    const doorCls = p.door.type === 'good' ? 'door-good' : (p.door.type === 'bad' ? 'door-bad' : 'door-mid');
+    cell.className = 'palace-cell' +
+      (pNum === 5 ? ' is-center' : '') +
+      (pNum === c.sePalace ? ' is-se' : '') +
+      (pNum === selectedPalace ? ' is-selected' : '');
 
-    let tags = "";
-    if (pNum === c.sePalace) tags += `<span class="se-tag">세궁</span>`;
-    if (pNum === c.yearPalace) tags += `<span class="year-tag">${c.targetYear}년</span>`;
+    let tags = '';
+    if (pNum === c.sePalace) tags += `<span class="c-tag se">세궁</span>`;
+    if (yrPalace && pNum === yrPalace) tags += `<span class="c-tag yr">${displayYear}</span>`;
 
     cell.innerHTML = `
-      ${tags}
+      ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
       <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
       <div class="cell-god">${p.god}</div>
       <div class="cell-mid">
         <span class="cell-star">${p.star.name}</span>
-        <span class="cell-door ${doorClass}">${p.door.name}</span>
+        <span class="cell-door ${doorCls}">${p.door.name}</span>
       </div>
       <div class="cell-bot">
         <span class="cell-stem">${p.stem}</span>
         <span class="cell-num">${p.hongkuk}수</span>
       </div>
     `;
-    cell.addEventListener("click", () => {
+    cell.addEventListener('click', () => {
       selectedPalace = pNum;
-      renderChart();
-      document.querySelector('[data-tab="tab-selected"]').click();
+      renderGrid();
     });
     grid.appendChild(cell);
   });
 
-  renderInterpretation();
-}
-
-function renderInterpretation() {
-  const c = currentChart;
-  const se = c.palaces[c.sePalace];
-  const yr = c.palaces[c.yearPalace];
   const sel = c.palaces[selectedPalace];
-  const goodDirs = Object.values(c.palaces).filter(p => p.door.type === "good").map(p => `${p.dir}(${p.door.name})`);
-
-  document.getElementById("summaryBadges").innerHTML = `
-    <span class="badge badge-gold">세궁: ${se.name} (${se.dir})</span>
-    <span class="badge">유년궁(${c.targetYear}): ${yr.name}</span>
-    <span class="badge badge-good">길문 방위: ${goodDirs.join(" · ")}</span>
-  `;
-
-  // 탭 1: 명국 총론
-  document.getElementById("tab-overview").innerHTML = `
-    <div class="info-box">
-      <h3>타고난 그릇과 핵심 기질 (${se.name} · ${se.elem})</h3>
-      <p><b>${c.kukLabel}</b>을 바탕으로 <b>${se.god} · ${se.star.name} · ${se.door.name}</b>이 세궁(나)을 이룹니다. ${se.meaning}의 영역에서 주도적인 힘을 발휘하며, <b>${se.star.desc}</b>을 기본 무기로 삼습니다.</p>
+  document.getElementById('selectedPalaceBar').innerHTML = `
+    <div class="sp-head">
+      <span>선택됨: ${sel.name} (${sel.dir} · ${sel.elem})</span>
+      <span style="font-size:11px; color:var(--text-muted);">${sel.god} · ${sel.star.name} · ${sel.door.name}</span>
     </div>
-    <div class="info-box">
-      <h3>팔문(八門) 운용 포인트</h3>
-      <p>세궁의 문이 <b>${se.door.name}</b>으로 놓여 있어, ${se.door.desc}</p>
-      <ul>
-        <li><b>3길문(적극 활용):</b> ${goodDirs.join(", ")}</li>
-        <li><b>핵심 삼기육의:</b> ${se.stem}의 기운을 중심으로 타이밍을 조율하세요.</li>
-      </ul>
-    </div>
-  `;
-
-  // 탭 2: 선택 궁 상세
-  document.getElementById("tab-selected").innerHTML = `
-    <div class="info-box">
-      <h3>${sel.name} (${sel.dir} · ${sel.elem}) 상세 분석</h3>
-      <p><b>주제 영역:</b> ${sel.meaning}</p>
-      <ul>
-        <li><b>팔신:</b> ${sel.god} — 해당 궁의 숨은 변수와 분위기</li>
-        <li><b>구성:</b> ${sel.star.name} — ${sel.star.desc}</li>
-        <li><b>팔문:</b> ${sel.door.name} — ${sel.door.desc}</li>
-        <li><b>천간/홍국수:</b> ${sel.stem} / ${sel.hongkuk}수</li>
-      </ul>
-    </div>
-  `;
-
-  // 탭 3: 유년·방위
-  document.getElementById("tab-year").innerHTML = `
-    <div class="info-box">
-      <h3>${c.targetYear}년 유년 흐름 (${yr.name} · ${yr.dir})</h3>
-      <p>선택하신 연도의 중심 에너지는 <b>${yr.name}</b>에 머물며, <b>${yr.star.name}</b>과 <b>${yr.door.name}</b>의 조합으로 작동합니다.</p>
-      <p style="margin-top:6px;">${yr.door.desc} 특히 <b>${yr.dir}</b> 방향과 관련된 일(이직, 계약, 문서, 이동)이 핵심 변곡점이 됩니다.</p>
-    </div>
-    <div class="info-box">
-      <h3>추천 승부 방위</h3>
-      <p>움직이거나 중요한 만남·계약·집중 작업을 할 때는 <b>${goodDirs.join(" 또는 ")}</b> 방향을 우선 고려하세요.</p>
-    </div>
-  `;
-
-  // 탭 4: 개운 처방
-  document.getElementById("tab-remedy").innerHTML = `
-    <div class="info-box">
-      <h3>기문둔갑 실전 개운 가이드</h3>
-      <ul>
-        <li><b>방위 개운:</b> 책상이나 주요 활동 동선을 ${goodDirs[0] || se.dir} 방향으로 맞추면 막힌 흐름이 풀리는 데 도움이 됩니다.</li>
-        <li><b>행동 개운:</b> ${se.door.type === "good" ? "기회가 열려 있으니 망설이기보다 먼저 제안하고 움직이는 편이 유리합니다." : "무리한 정면 돌파보다는 내실을 다지고 타이밍을 분할해 대응하는 것이 유리합니다."}</li>
-        <li><b>오행 보완:</b> 세궁의 오행은 <b>${se.elem}</b>입니다. 과열되면 휴식을, 정체되면 상생하는 활동(독서·운동·정리)을 병행하세요.</li>
-      </ul>
-    </div>
+    <div style="font-size:12px; color:var(--text);">${sel.meaning} — ${sel.door.desc}</div>
   `;
 }
 
-// ─── 추가 질문창 (내장 엔진 + Gemini API 선택 연동) ───
-async function askQuestion() {
-  const input = document.getElementById("chatInput");
-  const q = input.value.trim();
-  if (!q || !currentChart) return;
-  input.value = "";
-
-  const log = document.getElementById("chatLog");
-  log.innerHTML += `<div class="msg user">${q}</div>`;
-  log.scrollTop = log.scrollHeight;
-
-  const apiKey = document.getElementById("apiKeyInput").value.trim();
+function buildQimenSummaryText() {
   const c = currentChart;
   const se = c.palaces[c.sePalace];
-  const yr = c.palaces[c.yearPalace];
-  const goodDirs = Object.values(c.palaces).filter(p => p.door.type === "good").map(p => `${p.dir}(${p.door.name})`);
-
-  let reply = "";
-  if (apiKey) {
-    try {
-      const prompt = `당신은 기문둔갑 명국 해석 전문가입니다. 아래 데이터를 바탕으로 간결하고 실전적으로 답하세요.\n명국: ${c.kukLabel}, 세궁 ${se.name}(${se.dir}, ${se.god}, ${se.star.name}, ${se.door.name}, ${se.stem}), ${c.targetYear}년 유년궁 ${yr.name}(${yr.dir}, ${yr.door.name}), 길문방위: ${goodDirs.join(", ")}\n질문: ${q}`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      const data = await res.json();
-      reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "응답을 불러오지 못했습니다.";
-    } catch (e) {
-      reply = "API 호출 중 오류가 발생했습니다. 키를 확인하거나 비워두고 내장 엔진을 이용해 주세요.";
-    }
-  } else {
-    reply = `[${c.kukLabel} 기준 요약 답변]\n• 현재 세궁(${se.name})의 기운은 '${se.door.name}'과 '${se.star.name}'입니다.\n• ${c.targetYear}년 유년(${yr.name})을 기준으로 보면, ${yr.door.desc}\n• 질문하신 사항은 '${goodDirs.join(", ")}' 방위와 타이밍을 활용해 단계적으로 접근하시는 것이 유리합니다.`;
-  }
-
-  log.innerHTML += `<div class="msg ai">${reply}</div>`;
-  log.scrollTop = log.scrollHeight;
+  const goodDirs = Object.values(c.palaces).filter(p => p.door.type === 'good').map(p => `${p.dir}(${p.door.name})`);
+  const pLines = PALACE_ORDER.map(n => {
+    const p = c.palaces[n];
+    return `- ${p.name}(${p.dir}, ${p.elem}): ${p.god} / ${p.star.name} / ${p.door.name} / ${p.stem} / ${p.hongkuk}수`;
+  }).join('\n');
+  return `이름: ${c.name}, 구분: ${c.myeongText}, 연제: ${c.korAge}세
+국수: ${c.kukLabel}, 세궁: ${se.name}(${se.dir}, ${se.god}, ${se.star.name}, ${se.door.name}, ${se.stem})
+3길문 방위: ${goodDirs.join(', ')}
+구궁 배치:\n${pLines}`;
 }
 
-document.getElementById("calcBtn").addEventListener("click", buildChart);
-document.getElementById("chatSendBtn").addEventListener("click", askQuestion);
-document.getElementById("chatInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") askQuestion();
-});
+async function callGemini(promptText, expectJson = false) {
+  const apiKey = localStorage.getItem('gemini_api_key');
+  const model = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+  if (!apiKey) {
+    document.getElementById('apiPanel').classList.add('open');
+    throw new Error('먼저 상단 [⚙️ API]에서 Gemini API 키를 입력·저장해 주세요.');
+  }
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const body = {
+    contents: [{ parts: [{ text: promptText }] }],
+    generationConfig: expectJson ? { responseMimeType: 'application/json' } : {}
+  };
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) { const errText = await res.text(); throw new Error(`API 오류 (${res.status}): ${errText.slice(0, 120)}`); }
+  const data = await res.json();
+  return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+
+async function generateAiReport() {
+  if (!currentChart) return alert('먼저 구궁도를 조회해 주세요.');
+  const btn = document.getElementById('btnGenAi');
+  btn.disabled = true; btn.textContent = '⏳ 분석 중...';
+  try {
+    const prompt = `당신은 기문둔갑(奇門遁甲) 전략 컨설팅 전문가입니다.
+아래 확정된 기문 명국 데이터만 기준으로 냉철하고 실전적으로 분석하세요.
+본문에 'AI', '인공지능', '언어모델', '프롬프트', '의뢰인' 단어를 쓰지 말고 '${currentChart.name}'님 호칭을 사용하세요.
+
+[기문 명국 데이터]
+${buildQimenSummaryText()}
+
+반드시 아래 JSON 형식으로만 응답하세요:
+{
+  "overview": "세궁 중심의 타고난 그릇과 핵심 기질 분석",
+  "doors": "팔문·구성 조합과 3길문(개·휴·생) 활용 및 흉문 회피 전략",
+  "year2027": "2027년 정미(丁未)년 유년궁 흐름과 방위·타이밍 전략",
+  "year2028": "2028년 무신(戊申)년 유년궁 흐름과 대응 전략",
+  "year2029": "2029년 기유(己酉)년 유년궁 흐름과 대응 전략"
+}`;
+    const raw = await callGemini(prompt, true);
+    aiReportData = JSON.parse(raw);
+    renderReport(currentTab);
+    btn.textContent = '✅ 리포트 생성 완료 (다시 생성)';
+  } catch (e) {
+    alert(e.message);
+    btn.textContent = '✨ 상세 분석 리포트 생성';
+  } finally { btn.disabled = false; }
+}
+
+async function askCustomQuestion(qText) {
+  if (!currentChart) return alert('먼저 구궁도를 조회해 주세요.');
+  const q = (qText || document.getElementById('qaInput')?.value || '').trim();
+  if (!q) return;
+  const box = document.getElementById('qaAnswerBox');
+  if (box) box.innerHTML = `<div class="report-section"><h4>추가항목: ${q}</h4>⏳ 구궁도와 팔문·방위를 바탕으로 분석 중입니다...</div>`;
+  try {
+    const prompt = `당신은 기문둔갑 전문가입니다. 'AI', '의뢰인' 단어를 쓰지 말고 '${currentChart.name}'님 호칭을 사용하세요.\n[명국 데이터]\n${buildQimenSummaryText()}\n[질문]\n${q}`;
+    const ans = await callGemini(prompt, false);
+    if (box) box.innerHTML = `<div class="report-section"><h4>추가항목: ${q}</h4>${ans}</div>`;
+  } catch (e) {
+    if (box) box.innerHTML = `<div class="report-section"><h4>안내</h4>${e.message}</div>`;
+  }
+}
+
+async function copyAiReportText() {
+  if (!aiReportData) return alert('먼저 [✨ 상세 분석 리포트 생성]을 눌러 주세요.');
+  const c = currentChart;
+  const text = `${c.name}님 기문둔갑 명국 (${c.kukLabel})\n\n1. 명국 총론\n${aiReportData.overview}\n\n2. 팔문·구성 핵심\n${aiReportData.doors}\n\n3. 2027년\n${aiReportData.year2027}\n\n4. 2028년\n${aiReportData.year2028}\n\n5. 2029년\n${aiReportData.year2029}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('btnCopyAi');
+    btn.textContent = '✅ 복사됨!';
+    setTimeout(() => { btn.textContent = '📋 리포트 복사'; }, 1500);
+  } catch (e) { alert('복사 권한이 없습니다.'); }
+}
+
+function showTab(idx, btn) {
+  currentTab = idx;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReport(idx);
+}
+
+function renderReport(idx) {
+  const el = document.getElementById('reportContent');
+  if (!currentChart) return;
+  const c = currentChart;
+  const se = c.palaces[c.sePalace];
+  const goodDirs = Object.values(c.palaces).filter(p => p.door.type === 'good').map(p => `${p.dir}(${p.door.name})`);
+  const headerHtml = `<div style="font-size:14px; font-weight:800; color:var(--accent); margin-bottom:8px;">${c.name}님 기문 명국 (${c.kukLabel})</div>`;
+
+  if (idx === 0) {
+    el.innerHTML = headerHtml + (aiReportData
+      ? `<div class="report-section"><h4>1. 명국 총론</h4>${aiReportData.overview}</div>`
+      : `<div class="report-section"><h4>1. 명국 총론</h4>세궁: <strong>${se.name}(${se.dir} · ${se.elem})</strong> / <strong>${se.god} · ${se.star.name} · ${se.door.name}</strong><br/>${se.star.desc}. ${se.door.desc}<br/><br/>상단의 <strong>[✨ 상세 분석 리포트 생성]</strong>을 누르면 상세 풀이가 생성됩니다.</div>`);
+  } else if (idx === 1) {
+    el.innerHTML = headerHtml + (aiReportData
+      ? `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>${aiReportData.doors}</div>`
+      : `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>3길문(적극 활용 방위): <strong>${goodDirs.join(' · ')}</strong><br/>핵심 삼기육의: <strong>${se.stem}</strong></div>`);
+  } else if (idx === 2) {
+    const y27 = c.palaces[getYearPalace(2027)];
+    const y28 = c.palaces[getYearPalace(2028)];
+    const y29 = c.palaces[getYearPalace(2029)];
+    el.innerHTML = headerHtml + (aiReportData
+      ? `<div class="report-section"><h4>2027년 정미(丁未)년</h4>${aiReportData.year2027}</div>
+         <div class="report-section"><h4>2028년 무신(戊申)년</h4>${aiReportData.year2028}</div>
+         <div class="report-section"><h4>2029년 기유(己酉)년</h4>${aiReportData.year2029}</div>`
+      : `<div class="report-section"><h4>3년 유년·방위 요약</h4>• 2027년: <strong>${y27.name}(${y27.dir})</strong> — ${y27.door.name} (${y27.door.desc})\n• 2028년: <strong>${y28.name}(${y28.dir})</strong> — ${y28.door.name} (${y28.door.desc})\n• 2029년: <strong>${y29.name}(${y29.dir})</strong> — ${y29.door.name} (${y29.door.desc})</div>`);
+  } else if (idx === 3) {
+    el.innerHTML = `
+      <div class="qa-input-row">
+        <input type="text" id="qaInput" placeholder="질문 입력 (예: 올해 이직하기 좋은 방향은?)">
+        <button class="btn-ai" onclick="askCustomQuestion()">분석</button>
+      </div>
+      <div class="qa-chips">
+        <div class="qa-chip" onclick="askCustomQuestion('올해 계약·이직에 유리한 방위와 시기')">이직·계약 방위</div>
+        <div class="qa-chip" onclick="askCustomQuestion('재물운을 키우기 위해 피해야 할 변수')">재물운 리스크</div>
+        <div class="qa-chip" onclick="askCustomQuestion('대인관계·협상 시 유리한 태도')">협상·인맥 전략</div>
+      </div>
+      <div id="qaAnswerBox"></div>`;
+  } else {
+    el.innerHTML = headerHtml + `
+      <div class="report-section"><h4>기문둔갑 실전 개운 처방</h4>• 방위 활용: 주요 미팅·책상·이동 방향을 <strong>${goodDirs[0] || se.dir}</strong> 쪽으로 우선 배치해 보세요.\n• 행동 전략: ${se.door.type === 'good' ? '길문이 열려 있으니 먼저 제안하고 움직이는 편이 유리합니다.' : '무리한 정면 돌파보다 내실을 다지고 타이밍을 나누어 대응하세요.'}\n• 오행 균형: 세궁 오행은 <strong>${se.elem}</strong>입니다.</div>`;
+  }
+}
+
+/* 테마·API·저장소·모달 공통 유틸 (자미두수와 100% 동일) */
+function getSavedProfiles() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+function renderSavedBar() {
+  const list = getSavedProfiles(); const bar = document.getElementById('savedBar');
+  if (!list.length) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  bar.style.display = 'flex';
+  bar.innerHTML = `<span style="font-size:11px; color:var(--text-muted); font-weight:700;">저장된 명식:</span>` +
+    list.map((p, idx) => `<span class="saved-chip" onclick="loadSavedProfile(${idx})">${p.name} (${p.date}) <span class="saved-del" onclick="event.stopPropagation(); deleteSavedProfile(${idx})">×</span></span>`).join('');
+}
+function saveCurrentProfile() {
+  const name = document.getElementById('inName').value.trim() || '이름없음';
+  const date = document.getElementById('inDate').value;
+  if (!date) return alert('먼저 생년월일을 선택해 주세요.');
+  const profile = { name, gender: document.getElementById('inGender').value, calType: getCalType(), isLeap: document.getElementById('chkLeap').checked, date, time: document.getElementById('inTime').value, isUnknown: document.getElementById('chkUnknown').checked, useSolar: document.getElementById('chkSolar').checked, useSummer: document.getElementById('chkSummer').checked, useYaja: document.getElementById('chkYaja').checked };
+  const list = getSavedProfiles().filter(x => !(x.name === name && x.date === date));
+  list.unshift(profile); if (list.length > 15) list.pop();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderSavedBar(); alert(`"${name}" 명식이 저장되었습니다.`);
+}
+function loadSavedProfile(idx) {
+  const p = getSavedProfiles()[idx]; if (!p) return;
+  document.getElementById('inName').value = p.name; document.getElementById('inGender').value = p.gender;
+  const r = document.querySelector(`input[name="calType"][value="${p.calType || 'solar'}"]`); if (r) r.checked = true;
+  document.getElementById('chkLeap').checked = !!p.isLeap; onCalTypeChange(); pickDate(p.date);
+  document.getElementById('chkUnknown').checked = !!p.isUnknown; toggleUnknownTime();
+  if (p.time) { document.getElementById('inTime').value = p.time; document.getElementById('timeTriggerText').textContent = p.time; document.getElementById('timeTriggerBtn').classList.remove('empty'); }
+  document.getElementById('chkSolar').checked = p.useSolar !== false; document.getElementById('chkSummer').checked = !!p.useSummer; document.getElementById('chkYaja').checked = !!p.useYaja;
+  calculateQimen();
+}
+function deleteSavedProfile(idx) { const list = getSavedProfiles(); list.splice(idx, 1); localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderSavedBar(); }
+function getCalType() { return document.querySelector('input[name="calType"]:checked')?.value || 'solar'; }
+function onCalTypeChange() {
+  const isLunar = getCalType() === 'lunar';
+  document.getElementById('chkLeap').disabled = !isLunar;
+  document.getElementById('leapWrap').classList.toggle('disabled', !isLunar);
+  if (!isLunar) document.getElementById('chkLeap').checked = false;
+  document.getElementById('dateModalTitle').textContent = isLunar ? '생년월일 선택 (음력)' : '생년월일 선택 (양력)';
+}
+function initDateSelectors() {
+  const curY = new Date().getFullYear();
+  document.getElementById('calYear').innerHTML = Array.from({ length: curY + 5 - 1919 }, (_, i) => `<option value="${curY + 5 - i}">${curY + 5 - i}년</option>`).join('');
+  document.getElementById('calMonth').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join('');
+}
+function openDateModal() {
+  const val = document.getElementById('inDate').value;
+  let y = 1995, m = 1; if (val) { [y, m] = val.split('-').map(Number); }
+  document.getElementById('calYear').value = y; document.getElementById('calMonth').value = m;
+  renderCalendarGrid(); document.getElementById('dateModal').classList.add('open');
+}
+function closeDateModal() { document.getElementById('dateModal').classList.remove('open'); }
+function renderCalendarGrid() {
+  const y = Number(document.getElementById('calYear').value); const m = Number(document.getElementById('calMonth').value);
+  const curVal = document.getElementById('inDate').value; const isLunar = getCalType() === 'lunar';
+  const firstDay = isLunar ? 0 : new Date(y, m - 1, 1).getDay(); const daysInMonth = isLunar ? 30 : new Date(y, m, 0).getDate();
+  let html = ''; for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    html += `<button type="button" class="cal-day ${iso === curVal ? 'selected' : ''}" onclick="pickDate('${iso}')">${d}</button>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+function pickDate(iso) {
+  document.getElementById('inDate').value = iso; const [y, m, d] = iso.split('-');
+  const tag = getCalType() === 'lunar' ? (document.getElementById('chkLeap').checked ? '(음·윤) ' : '(음) ') : '(양) ';
+  document.getElementById('dateTriggerText').textContent = `${tag}${y}년 ${m}월 ${d}일`;
+  document.getElementById('dateTriggerBtn').classList.remove('empty'); closeDateModal();
+}
+let tempHour = 12, tempMin = 0;
+function openTimeModal() {
+  if (document.getElementById('chkUnknown').checked) return;
+  const val = document.getElementById('inTime').value; if (val) { [tempHour, tempMin] = val.split(':').map(Number); } else { tempHour = 12; tempMin = 0; }
+  renderTimeLists(); document.getElementById('timeModal').classList.add('open');
+}
+function closeTimeModal() { document.getElementById('timeModal').classList.remove('open'); }
+function renderTimeLists() {
+  document.getElementById('timeHourList').innerHTML = Array.from({ length: 24 }, (_, h) => `<button type="button" class="time-opt ${h===tempHour?'selected':''}" onclick="tempHour=${h};renderTimeLists()">${String(h).padStart(2,'0')}시</button>`).join('');
+  document.getElementById('timeMinList').innerHTML = Array.from({ length: 60 }, (_, m) => `<button type="button" class="time-opt ${m===tempMin?'selected':''}" onclick="tempMin=${m};renderTimeLists()">${String(m).padStart(2,'0')}분</button>`).join('');
+}
+function confirmTimeSelection() {
+  const val = `${String(tempHour).padStart(2,'0')}:${String(tempMin).padStart(2,'0')}`;
+  document.getElementById('inTime').value = val; document.getElementById('timeTriggerText').textContent = val;
+  document.getElementById('timeTriggerBtn').classList.remove('empty'); closeTimeModal();
+}
+function toggleThemePopover() { document.getElementById('themePopover').classList.toggle('open'); }
+function setTheme(t, label) {
+  document.body.setAttribute('data-theme', t); document.getElementById('themeCurName').textContent = label;
+  document.querySelectorAll('.t-opt').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+  document.getElementById('themePopover').classList.remove('open');
+}
+function toggleMode() {
+  const isDark = document.body.getAttribute('data-mode') === 'dark';
+  document.body.setAttribute('data-mode', isDark ? 'light' : 'dark');
+  document.getElementById('modeBtn').textContent = isDark ? '🌙 다크' : '☀️ 라이트';
+}
+function toggleUnknownTime() { document.getElementById('timeTriggerBtn').disabled = document.getElementById('chkUnknown').checked; }
+function toggleApiPanel() { document.getElementById('apiPanel').classList.toggle('open'); }
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim(); const model = document.getElementById('modelSelect').value;
+  if (key) { localStorage.setItem('gemini_api_key', key); localStorage.setItem('gemini_model', model); document.getElementById('apiBadge').textContent = '연결됨'; document.getElementById('apiStatus').textContent = '저장 완료!'; }
+  else { localStorage.removeItem('gemini_api_key'); document.getElementById('apiBadge').textContent = '미설정'; document.getElementById('apiStatus').textContent = '삭제됨'; }
+}
+function loadApiSettings() {
+  const k = localStorage.getItem('gemini_api_key') || ''; const m = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+  document.getElementById('apiKeyInput').value = k; document.getElementById('modelSelect').value = m;
+  document.getElementById('apiBadge').textContent = k ? '연결됨' : '미설정';
+}
+async function copyChartImage() {
+  if (!currentChart) return alert('먼저 구궁도를 조회해 주세요.');
+  const btn = document.getElementById('btnCopyImg'); btn.disabled = true; btn.textContent = '⏳ 생성 중...';
+  try {
+    const canvas = await html2canvas(document.getElementById('captureArea'), { backgroundColor: getComputedStyle(document.body).backgroundColor, scale: 2 });
+    const link = document.createElement('a'); link.download = `기문둔갑_${currentChart.name}.png`; link.href = canvas.toDataURL('image/png'); link.click();
+    btn.textContent = '💾 저장 완료!';
+  } catch (e) { btn.textContent = '📸 이미지 복사'; }
+  finally { setTimeout(() => { btn.disabled = false; btn.textContent = '📸 이미지 복사'; }, 1500); }
+}
+
+initDateSelectors();
+loadApiSettings();
+renderSavedBar();
 </script>
 </body>
 </html>
