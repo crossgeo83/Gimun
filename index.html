@@ -92,7 +92,7 @@
   .api-row input { flex: 1; min-width: 180px; }
   .status-msg { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
 
-  /* 입력 폼 (자미두수 원본과 100% 동일) */
+  /* 입력 폼 */
   .saved-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
   .saved-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
   .saved-chip:hover { border-color: var(--accent); }
@@ -105,7 +105,7 @@
   .cal-type-row label { display: inline-flex; align-items: center; gap: 2px; color: var(--text); font-weight: 600; cursor: pointer; }
   .cal-type-row label.disabled { opacity: 0.42; cursor: not-allowed; }
 
-  input[type="text"], input[type="password"], select, .picker-trigger-btn {
+  input[type="text"], input[type="password"], input[type="date"], input[type="time"], select, .picker-trigger-btn {
     width: 100%; padding: 8px 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface-2);
     color: var(--text); font-size: 14px; outline: none;
@@ -220,6 +220,21 @@
   }
   .sp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--accent); margin-bottom: 4px; flex-wrap: wrap; gap: 4px; }
 
+  /* 시가기문(택일) 탭 컨트롤 */
+  .shiga-controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin-bottom: 12px;
+  }
+  .shiga-controls .sh-field { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 130px; }
+  .shiga-controls label { font-size: 11px; }
+  .shiga-summary {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-bottom: 10px; font-size: 12px; font-weight: 700;
+  }
+  .sh-badge { padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; }
+  .sh-badge.good { background: var(--good-bg); color: var(--good-fg); }
+
   /* 탭 & 리포트 박스 */
   .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
   .tab-btn { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -271,17 +286,17 @@
     </p>
     <div class="api-row">
       <input type="password" id="apiKeyInput" placeholder="AIza... Gemini API 키 입력">
-      <select id="modelSelect" style="max-width:185px;">
-        <option value="gemini-2.5-flash">gemini-2.5-flash (권장)</option>
-        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      <select id="modelSelect" style="max-width:210px;">
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (권장·무료)</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash (최신·고성능)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash</option>
       </select>
       <button class="btn-ai" onclick="saveApiKey()">저장</button>
     </div>
     <div class="status-msg" id="apiStatus"></div>
   </div>
 
-  <!-- 입력창 (자미두수 원본과 100% 동일) -->
+  <!-- 입력창 -->
   <div class="card">
     <div class="saved-bar" id="savedBar" style="display:none;"></div>
     <div class="form-grid">
@@ -378,6 +393,7 @@
         <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위(2027~2029)</button>
         <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
         <button class="tab-btn" onclick="showTab(4, this)">5. 개운 항목</button>
+        <button class="tab-btn" onclick="showTab(5, this)">6. 시가기문(택일)</button>
       </div>
       <div id="reportContent" class="report-box"></div>
     </div>
@@ -464,6 +480,67 @@ let currentTab = 0;
 let aiReportData = null;
 const STORAGE_KEY = 'qimen_saved_profiles';
 
+/* 시가기문(택일) 상태 */
+let shigaDate = '';
+let shigaTime = '';
+let shigaChart = null;
+let shigaSelected = 1;
+
+function initShigaNow() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  shigaDate = `${y}-${m}-${d}`;
+  shigaTime = `${hh}:${mm}`;
+  buildShigaChart();
+}
+
+function buildShigaChart() {
+  if (!shigaDate || !shigaTime) return;
+  const [y, m, d] = shigaDate.split('-').map(Number);
+  const [hh, mm] = shigaTime.split(':').map(Number);
+  const hourJ = Math.floor((hh + 1) / 2) % 12;
+  const isYang = (m >= 1 && m <= 6) || (m === 12 && d >= 21);
+  const kukNum = ((y + m + d + hourJ) % 9) + 1;
+  const kukLabel = `${isYang ? '양둔' : '음둔'} ${kukNum}국`;
+
+  const palaces = {};
+  PALACE_ORDER.forEach(p => {
+    const stemIdx = (p - kukNum + 18) % 9;
+    const starIdx = (p + m + hourJ + d) % 9;
+    const ringIdx = RING_ORDER.indexOf(p);
+    if (p === 5) {
+      palaces[p] = {
+        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[4],
+        door: { name: '중궁', type: 'mid', desc: '모든 방위 기운이 모이는 기준점입니다.' },
+        god: '중앙축', hongkuk: kukNum
+      };
+    } else {
+      const doorIdx = (ringIdx + d + hourJ + (isYang ? 0 : 4)) % 8;
+      const godIdx = (ringIdx + (isYang ? kukNum + hourJ : -kukNum - hourJ) + 32) % 8;
+      palaces[p] = {
+        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[starIdx],
+        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1
+      };
+    }
+  });
+
+  shigaChart = { y, m, d, hh, mm, hourJ, isYang, kukNum, kukLabel, palaces };
+  shigaSelected = Object.values(palaces).find(p => p.door.type === 'good')?.num || 1;
+}
+
+function updateShigaFromInputs() {
+  const dEl = document.getElementById('shigaDateInput');
+  const tEl = document.getElementById('shigaTimeInput');
+  if (dEl?.value) shigaDate = dEl.value;
+  if (tEl?.value) shigaTime = tEl.value;
+  buildShigaChart();
+  renderReport(5);
+}
+
 function calculateQimen() {
   const name = document.getElementById('inName').value.trim() || '이름없음';
   const gender = document.getElementById('inGender').value;
@@ -549,6 +626,7 @@ function calculateQimen() {
     (isUnknown ? '시간 미상(오시 기준)' : `보정 ${String(adjH).padStart(2,'0')}:${String(adjM).padStart(2,'0')} (${JI[hourJ]}시)`);
   document.getElementById('outKukInfo').textContent = `${kukLabel} · 세궁 ${PALACE_INFO[sePalace].name}`;
 
+  if (!shigaChart) initShigaNow();
   renderGrid();
   document.getElementById('resultSection').classList.add('visible');
   renderReport(currentTab);
@@ -641,7 +719,7 @@ function buildQimenSummaryText() {
 
 async function callGemini(promptText, expectJson = false) {
   const apiKey = localStorage.getItem('gemini_api_key');
-  const model = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+  const model = localStorage.getItem('gemini_model') || 'gemini-3.5-flash-lite';
   if (!apiKey) {
     document.getElementById('apiPanel').classList.add('open');
     throw new Error('먼저 상단 [⚙️ API]에서 Gemini API 키를 입력·저장해 주세요.');
@@ -922,6 +1000,56 @@ function renderReport(idx) {
     el.innerHTML = `<div style="display:flex; justify-content:flex-end; margin-bottom:8px;"><button type="button" class="btn-ai" onclick="copyGaeunPart(-1)">📋 전체 내용 복사</button></div>${partsHtml}`;
     return;
   }
+  if (idx === 5) {
+    if (!shigaChart) initShigaNow();
+    const s = shigaChart;
+    const goodDirs = Object.values(s.palaces).filter(p => p.door.type === 'good').map(p => `${p.dir}(${p.door.name})`);
+    const sel = s.palaces[shigaSelected] || s.palaces[1];
+    const gridHtml = PALACE_ORDER.map(pNum => {
+      const p = s.palaces[pNum];
+      const doorCls = p.door.type === 'good' ? 'door-good' : (p.door.type === 'bad' ? 'door-bad' : 'door-mid');
+      const selCls = pNum === shigaSelected ? 'is-selected' : '';
+      const ctrCls = pNum === 5 ? 'is-center' : '';
+      return `<div class="palace-cell ${ctrCls} ${selCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
+        <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
+        <div class="cell-god">${p.god}</div>
+        <div class="cell-mid">
+          <span class="cell-star">${p.star.name}</span>
+          <span class="cell-door ${doorCls}">${p.door.name}</span>
+        </div>
+        <div class="cell-bot">
+          <span class="cell-stem">${p.stem}</span>
+          <span class="cell-num">${p.hongkuk}수</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="shiga-controls">
+        <div class="sh-field">
+          <label>택일 날짜</label>
+          <input type="date" id="shigaDateInput" value="${shigaDate}" onchange="updateShigaFromInputs()">
+        </div>
+        <div class="sh-field">
+          <label>택일 시간</label>
+          <input type="time" id="shigaTimeInput" value="${shigaTime}" onchange="updateShigaFromInputs()">
+        </div>
+        <button type="button" class="btn-ai" onclick="initShigaNow(); renderReport(5);">지금 시간으로</button>
+      </div>
+      <div class="shiga-summary">
+        <span class="sh-badge">${s.kukLabel} (${JI[s.hourJ]}시)</span>
+        <span class="sh-badge good">길문 방위: ${goodDirs.join(' · ')}</span>
+      </div>
+      <div class="gugung-grid">${gridHtml}</div>
+      <div class="selected-palace-bar">
+        <div class="sp-head">
+          <span>선택됨: ${sel.name} (${sel.dir} · ${sel.elem})</span>
+          <span style="font-size:11px; color:var(--text-muted);">${sel.god} · ${sel.star.name} · ${sel.door.name}</span>
+        </div>
+        <div style="font-size:12px; color:var(--text);">${sel.meaning} — ${sel.door.desc}</div>
+      </div>`;
+    return;
+  }
   if (!currentChart) return;
   const c = currentChart;
   const se = c.palaces[c.sePalace];
@@ -1061,7 +1189,7 @@ function saveApiKey() {
   else { localStorage.removeItem('gemini_api_key'); document.getElementById('apiBadge').textContent = '미설정'; document.getElementById('apiStatus').textContent = '삭제됨'; }
 }
 function loadApiSettings() {
-  const k = localStorage.getItem('gemini_api_key') || ''; const m = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+  const k = localStorage.getItem('gemini_api_key') || ''; const m = localStorage.getItem('gemini_model') || 'gemini-3.5-flash-lite';
   document.getElementById('apiKeyInput').value = k; document.getElementById('modelSelect').value = m;
   document.getElementById('apiBadge').textContent = k ? '연결됨' : '미설정';
 }
