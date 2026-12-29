@@ -12,6 +12,7 @@
     --good-fg: #15803d; --good-bg: rgba(22,163,74,0.12);
     --bad-fg: #b91c1c;  --bad-bg: rgba(220,38,38,0.12);
     --gold-fg: #b45309; --gold-bg: rgba(217,119,6,0.14);
+    --el-wood: #15803d; --el-fire: #dc2626; --el-earth: #b45309; --el-metal: #475569; --el-water: #1d4ed8;
   }
   /* ================= 7가지 테마 ================= */
   body[data-mode="light"][data-theme="blue"]   { --bg:#EAEEF2; --surface:#F9FAFB; --surface-2:#DFE6EC; --border:#BAC6D2; --text:#1E2A36; --text-muted:#546575; --accent:#3B5978; --accent-soft:rgba(59,89,120,0.12);  --accent-fg:#F7F9FB; color-scheme: light; }
@@ -33,6 +34,7 @@
     --good-fg: #86efac; --good-bg: rgba(34,197,94,0.18);
     --bad-fg: #fca5a5;  --bad-bg: rgba(239,68,68,0.18);
     --gold-fg: #fcd34d; --gold-bg: rgba(245,158,11,0.18);
+    --el-wood: #4ade80; --el-fire: #f87171; --el-earth: #fbbf24; --el-metal: #cbd5e1; --el-water: #60a5fa;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -46,6 +48,13 @@
   @media (min-width: 768px) {
     .app-container { max-width: 1180px; padding: 18px 22px; }
     .form-grid { grid-template-columns: 1fr 1fr 1.25fr 1fr; }
+  }
+
+  /* 결과 영역 대화면 2단 분할 (아이패드·폴더블) */
+  .result-layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 900px) {
+    .result-layout { grid-template-columns: 470px 1fr; align-items: start; gap: 16px; }
+    .result-left { position: sticky; top: 14px; }
   }
 
   /* 헤더 */
@@ -177,40 +186,47 @@
     background: var(--surface-2);
     border: 1.5px solid var(--border);
     border-radius: 10px;
-    padding: 8px 6px;
-    min-height: 106px;
+    padding: 8px 6px 6px;
+    min-height: 118px;
     display: flex; flex-direction: column; justify-content: space-between;
     cursor: pointer; position: relative; min-width: 0;
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color 0.15s, background 0.15s, opacity 0.15s;
   }
   .palace-cell:hover { border-color: var(--accent); }
   .palace-cell.is-selected { border-color: var(--accent); border-width: 2.5px; background: var(--accent-soft); }
   .palace-cell.is-se { box-shadow: inset 0 0 0 2px var(--gold-fg); }
   .palace-cell.is-center { background: var(--surface); }
+  .palace-cell.is-dimmed { opacity: 0.35; }
+  .palace-cell.is-filter-hit { border-color: var(--good-fg); border-width: 2.5px; box-shadow: 0 0 0 2px var(--good-bg); }
 
-  .cell-tag-row { display: flex; gap: 3px; flex-wrap: wrap; position: absolute; top: -8px; right: 5px; }
-  .c-tag { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; color: #fff; line-height: 1.3; }
+  .cell-tag-row { display: flex; gap: 2px; flex-wrap: wrap; position: absolute; top: -8px; right: 4px; z-index: 2; }
+  .c-tag { font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 99px; color: #fff; line-height: 1.3; }
   .c-tag.se { background: #b45309; }
   .c-tag.yr { background: var(--accent); }
+  .c-tag.gong { background: #64748b; }
+  .c-tag.ma { background: #7c3aed; }
+  .c-tag.sam { background: #0f766e; }
 
-  .cell-top { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--text-muted); gap: 2px; }
-  .cell-god { font-size: 11px; font-weight: 800; color: var(--accent); text-align: center; margin: 2px 0; }
+  .cell-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-muted); gap: 2px; }
+  .cell-rel { font-size: 9.5px; font-weight: 800; color: var(--accent); text-align: center; background: var(--accent-soft); border-radius: 4px; padding: 0 4px; }
+  .cell-god { font-size: 10.5px; font-weight: 800; color: var(--text); text-align: center; margin: 1px 0; }
   .cell-mid { display: flex; justify-content: space-between; align-items: center; gap: 2px; }
-  .cell-star { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
-  .cell-door { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+  .cell-star { font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .cell-door { font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
   .door-good { background: var(--good-bg); color: var(--good-fg); }
   .door-bad  { background: var(--bad-bg); color: var(--bad-fg); }
   .door-mid  { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-  .cell-bot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 3px; }
-  .cell-stem { font-size: 12px; font-weight: 800; color: var(--text); }
-  .cell-num  { font-size: 10.5px; font-weight: 700; color: var(--gold-fg); }
+  .cell-bot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 2px; gap: 2px; }
+  .cell-stems { display: flex; flex-direction: column; line-height: 1.15; font-size: 10px; font-weight: 700; }
+  .cell-stems .earth { color: var(--text-muted); font-size: 9px; }
+  .cell-num { font-size: 11px; font-weight: 800; }
 
   @media (max-width: 420px) {
-    .palace-cell { padding: 7px 4px; min-height: 98px; }
-    .cell-top { font-size: 9.5px; }
-    .cell-star { font-size: 10.5px; }
-    .cell-door { font-size: 9.5px; padding: 1px 4px; }
-    .cell-stem { font-size: 11px; }
+    .palace-cell { padding: 7px 4px 5px; min-height: 108px; }
+    .cell-top { font-size: 9px; }
+    .cell-star { font-size: 10px; }
+    .cell-door { font-size: 9px; padding: 1px 3px; }
+    .cell-stems { font-size: 9px; }
   }
 
   .selected-palace-bar {
@@ -224,10 +240,13 @@
   .shiga-controls {
     display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
     background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px; margin-bottom: 12px;
+    border-radius: 10px; padding: 10px; margin-bottom: 10px;
   }
   .shiga-controls .sh-field { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 130px; }
   .shiga-controls label { font-size: 11px; }
+  .shiga-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .filter-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .filter-btn.active { background: var(--good-fg); color: #fff; border-color: var(--good-fg); }
   .shiga-summary {
     display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
     margin-bottom: 10px; font-size: 12px; font-weight: 700;
@@ -347,7 +366,7 @@
     </div>
   </div>
 
-  <!-- 조회 완료 후 표시되는 결과 영역 -->
+  <!-- 조회 완료 후 표시되는 결과 영역 (대화면 2단 분할) -->
   <div id="resultSection">
     <div id="captureArea">
       <div class="profile-banner">
@@ -361,41 +380,49 @@
         </div>
         <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
       </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>낙서구궁 명국 (팔신 · 구성 · 팔문 · 삼기육의)</span>
-          <span style="font-size:11px; color:var(--text-muted);" id="outYearLabel">선천 명국 기준 (궁 클릭 시 상세)</span>
-        </div>
-        <div class="year-switch">
-          <button class="yr-btn active" onclick="setDisplayYear(0, this)">선천</button>
-          <button class="yr-btn" onclick="setDisplayYear(2027, this)">2027 정미</button>
-          <button class="yr-btn" onclick="setDisplayYear(2028, this)">2028 무신</button>
-          <button class="yr-btn" onclick="setDisplayYear(2029, this)">2029 기유</button>
-        </div>
-
-        <div class="gugung-grid" id="gugungGrid"></div>
-        <div class="selected-palace-bar" id="selectedPalaceBar"></div>
-      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>기문둔갑 분석 리포트 (2027~2029)</span>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn-icon" id="btnCopyAi" onclick="copyAiReportText()">📋 리포트 복사</button>
-          <button class="btn-ai" id="btnGenAi" onclick="generateAiReport()">✨ 상세 분석 리포트 생성</button>
+    <div class="result-layout">
+      <!-- 좌측: 평생국 구궁도 -->
+      <div class="result-left">
+        <div class="card">
+          <div class="card-title">
+            <span>낙서구궁 명국 (육친 · 공망 · 역마 · 삼기)</span>
+            <span style="font-size:11px; color:var(--text-muted);" id="outYearLabel">선천 명국 기준 (궁 클릭 시 상세)</span>
+          </div>
+          <div class="year-switch">
+            <button class="yr-btn active" onclick="setDisplayYear(0, this)">선천</button>
+            <button class="yr-btn" onclick="setDisplayYear(2027, this)">2027 정미</button>
+            <button class="yr-btn" onclick="setDisplayYear(2028, this)">2028 무신</button>
+            <button class="yr-btn" onclick="setDisplayYear(2029, this)">2029 기유</button>
+          </div>
+
+          <div class="gugung-grid" id="gugungGrid"></div>
+          <div class="selected-palace-bar" id="selectedPalaceBar"></div>
         </div>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="showTab(0, this)">1. 명국 총론</button>
-        <button class="tab-btn" onclick="showTab(1, this)">2. 팔문·구성 핵심</button>
-        <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위(2027~2029)</button>
-        <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
-        <button class="tab-btn" onclick="showTab(4, this)">5. 개운 항목</button>
-        <button class="tab-btn" onclick="showTab(5, this)">6. 시가기문(택일)</button>
+
+      <!-- 우측: 리포트 탭 -->
+      <div class="result-right">
+        <div class="card">
+          <div class="card-title">
+            <span>기문둔갑 분석 리포트 (2027~2029)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-icon" id="btnCopyAi" onclick="copyAiReportText()">📋 리포트 복사</button>
+              <button class="btn-ai" id="btnGenAi" onclick="generateAiReport()">✨ 상세 분석 리포트 생성</button>
+            </div>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="showTab(0, this)">1. 명국 총론</button>
+            <button class="tab-btn" onclick="showTab(1, this)">2. 팔문·구성 핵심</button>
+            <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위(2027~2029)</button>
+            <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
+            <button class="tab-btn" onclick="showTab(4, this)">5. 개운 항목</button>
+            <button class="tab-btn" onclick="showTab(5, this)">6. 시가기문(택일)</button>
+          </div>
+          <div id="reportContent" class="report-box"></div>
+        </div>
       </div>
-      <div id="reportContent" class="report-box"></div>
     </div>
   </div>
 </div>
@@ -439,15 +466,20 @@ const JI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','�
 const PALACE_ORDER = [4, 9, 2, 3, 5, 7, 8, 1, 6];
 const RING_ORDER = [1, 8, 3, 4, 9, 2, 7, 6];
 const PALACE_INFO = {
-  1: { name: '감1궁', dir: '북', elem: '수(水)', meaning: '지혜·유연성·이동·재물 흐름' },
-  2: { name: '곤2궁', dir: '남서', elem: '토(土)', meaning: '수용·기반·부동산·안정' },
-  3: { name: '진3궁', dir: '동', elem: '목(木)', meaning: '돌파·시작·추진력·명예' },
-  4: { name: '손4궁', dir: '동남', elem: '목(木)', meaning: '신용·확장·인맥·문서·거래' },
-  5: { name: '중5궁', dir: '중앙', elem: '토(土)', meaning: '중심·통제·변화축·본원' },
-  6: { name: '건6궁', dir: '북서', elem: '금(金)', meaning: '결단·권위·리더십·규율' },
-  7: { name: '태7궁', dir: '서', elem: '금(金)', meaning: '언변·예술·매력·사교·수확' },
-  8: { name: '간8궁', dir: '동북', elem: '토(土)', meaning: '전환·축적·신중함·결실' },
-  9: { name: '이9궁', dir: '남', elem: '화(火)', meaning: '광명·직관·표현·명성·열정' }
+  1: { name: '감1궁', dir: '북',   elem: '수', elemLabel: '수(水)', meaning: '지혜·유연성·이동·재물 흐름' },
+  2: { name: '곤2궁', dir: '남서', elem: '토', elemLabel: '토(土)', meaning: '수용·기반·부동산·안정' },
+  3: { name: '진3궁', dir: '동',   elem: '목', elemLabel: '목(木)', meaning: '돌파·시작·추진력·명예' },
+  4: { name: '손4궁', dir: '동남', elem: '목', elemLabel: '목(木)', meaning: '신용·확장·인맥·문서·거래' },
+  5: { name: '중5궁', dir: '중앙', elem: '토', elemLabel: '토(土)', meaning: '중심·통제·변화축·본원' },
+  6: { name: '건6궁', dir: '북서', elem: '금', elemLabel: '금(金)', meaning: '결단·권위·리더십·규율' },
+  7: { name: '태7궁', dir: '서',   elem: '금', elemLabel: '금(金)', meaning: '언변·예술·매력·사교·수확' },
+  8: { name: '간8궁', dir: '동북', elem: '토', elemLabel: '토(土)', meaning: '전환·축적·신중함·결실' },
+  9: { name: '이9궁', dir: '남',   elem: '화', elemLabel: '화(火)', meaning: '광명·직관·표현·명성·열정' }
+};
+const NUM_ELEM_COLOR = {
+  1: 'var(--el-water)', 2: 'var(--el-earth)', 3: 'var(--el-wood)',
+  4: 'var(--el-wood)',  5: 'var(--el-earth)', 6: 'var(--el-metal)',
+  7: 'var(--el-metal)', 8: 'var(--el-earth)', 9: 'var(--el-fire)'
 };
 const DOORS = [
   { name: '휴문', type: 'good', desc: '귀인 조력, 휴식, 회복, 부드러운 협상에 유리합니다.' },
@@ -472,6 +504,25 @@ const STARS = [
 ];
 const GODS = ['직부','등사','태음','육합','백호','현무','구지','구천'];
 const STEMS = ['무(戊)','기(己)','경(庚)','신(辛)','임(壬)','계(癸)','정(丁)','병(丙)','을(乙)'];
+const SAMGI_SET = new Set(['을(乙)', '병(丙)', '정(丁)']);
+const GENERATES = { '목':'화', '화':'토', '토':'금', '금':'수', '수':'목' };
+const CONTROLS  = { '목':'토', '토':'수', '수':'화', '화':'금', '금':'목' };
+
+function getRelation(seElem, targetElem) {
+  if (seElem === targetElem) return '비겁';
+  if (GENERATES[seElem] === targetElem) return '식상';
+  if (CONTROLS[seElem] === targetElem)  return '재성';
+  if (CONTROLS[targetElem] === seElem)  return '관성';
+  if (GENERATES[targetElem] === seElem) return '인성';
+  return '';
+}
+
+function getGongAndMaPalace(hourJ) {
+  // 시지 기반 공망궁·역마궁 매핑
+  const gongMap = { 0:8, 1:8, 2:6, 3:6, 4:4, 5:4, 6:2, 7:2, 8:8, 9:6, 10:4, 11:2 };
+  const maMap   = { 2:2, 6:2, 10:2, 8:8, 0:8, 4:8, 5:6, 9:6, 1:6, 11:4, 3:4, 7:4 };
+  return { gong: gongMap[hourJ] || 8, ma: maMap[hourJ] || 2 };
+}
 
 let currentChart = null;
 let displayYear = 0;
@@ -485,6 +536,7 @@ let shigaDate = '';
 let shigaTime = '';
 let shigaChart = null;
 let shigaSelected = 1;
+let shigaFilter = 'all';
 
 function initShigaNow() {
   const now = new Date();
@@ -506,24 +558,31 @@ function buildShigaChart() {
   const isYang = (m >= 1 && m <= 6) || (m === 12 && d >= 21);
   const kukNum = ((y + m + d + hourJ) % 9) + 1;
   const kukLabel = `${isYang ? '양둔' : '음둔'} ${kukNum}국`;
+  const { gong, ma } = getGongAndMaPalace(hourJ);
 
   const palaces = {};
   PALACE_ORDER.forEach(p => {
-    const stemIdx = (p - kukNum + 18) % 9;
+    const earthStem = STEMS[(p - kukNum + 18) % 9];
+    const heavenStem = STEMS[(p - kukNum + hourJ + 27) % 9];
     const starIdx = (p + m + hourJ + d) % 9;
     const ringIdx = RING_ORDER.indexOf(p);
+    const flags = {
+      isGong: p === gong,
+      isMa: p === ma,
+      isSamgi: SAMGI_SET.has(heavenStem)
+    };
     if (p === 5) {
       palaces[p] = {
-        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[4],
+        num: p, ...PALACE_INFO[p], heavenStem, earthStem, star: STARS[4],
         door: { name: '중궁', type: 'mid', desc: '모든 방위 기운이 모이는 기준점입니다.' },
-        god: '중앙축', hongkuk: kukNum
+        god: '중앙축', hongkuk: kukNum, ...flags
       };
     } else {
       const doorIdx = (ringIdx + d + hourJ + (isYang ? 0 : 4)) % 8;
       const godIdx = (ringIdx + (isYang ? kukNum + hourJ : -kukNum - hourJ) + 32) % 8;
       palaces[p] = {
-        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[starIdx],
-        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1
+        num: p, ...PALACE_INFO[p], heavenStem, earthStem, star: STARS[starIdx],
+        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1, ...flags
       };
     }
   });
@@ -539,6 +598,31 @@ function updateShigaFromInputs() {
   if (tEl?.value) shigaTime = tEl.value;
   buildShigaChart();
   renderReport(5);
+}
+
+function setShigaFilter(f) {
+  shigaFilter = f;
+  renderReport(5);
+}
+
+async function askShigaQuestion() {
+  if (!shigaChart) initShigaNow();
+  const q = (document.getElementById('shigaQaInput')?.value || '선택한 날짜·시간에 가장 유리한 방위와 주의할 점').trim();
+  const box = document.getElementById('shigaQaBox');
+  box.innerHTML = `<div class="report-section"><h4>택일 분석: ${q}</h4>⏳ 시가기문 방위와 길문을 분석 중입니다...</div>`;
+  try {
+    const s = shigaChart;
+    const goodDirs = Object.values(s.palaces).filter(p => p.door.type === 'good').map(p => `${p.dir}(${p.door.name})`);
+    const lines = PALACE_ORDER.map(n => {
+      const p = s.palaces[n];
+      return `- ${p.name}(${p.dir}): ${p.god} / ${p.star.name} / ${p.door.name} / 천반 ${p.heavenStem} · 지반 ${p.earthStem}${p.isGong ? ' [공망]' : ''}${p.isMa ? ' [역마]' : ''}${p.isSamgi ? ' [삼기]' : ''}`;
+    }).join('\n');
+    const prompt = `당신은 기문둔갑 택일·방위 전략 전문가입니다. 'AI', '개운', '의뢰인' 단어를 쓰지 마세요.\n[시가기문 데이터]\n일시: ${shigaDate} ${shigaTime} (${JI[s.hourJ]}시), ${s.kukLabel}\n길문 방위: ${goodDirs.join(', ')}\n${lines}\n[질문]\n${q}`;
+    const ans = await callGemini(prompt, false);
+    box.innerHTML = `<div class="report-section"><h4>택일 분석: ${q}</h4>${ans}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="report-section"><h4>안내</h4>${e.message}</div>`;
+  }
 }
 
 function calculateQimen() {
@@ -588,24 +672,34 @@ function calculateQimen() {
   const kukNum = ((lunarY + lunarM + lunarD + hourJ) % 9) + 1;
   const kukLabel = `${isYang ? '양둔' : '음둔'} ${kukNum}국`;
   const sePalace = ((lunarY + lunarM + lunarD + (gender === 'M' ? 1 : 2)) % 9) + 1;
+  const seElem = PALACE_INFO[sePalace].elem;
+  const { gong, ma } = getGongAndMaPalace(hourJ);
 
   const palaces = {};
   PALACE_ORDER.forEach(p => {
-    const stemIdx = (p - kukNum + 18) % 9;
+    const earthStem = STEMS[(p - kukNum + 18) % 9];
+    const heavenStem = STEMS[(p - kukNum + hourJ + 27) % 9];
     const starIdx = (p + lunarM + hourJ) % 9;
     const ringIdx = RING_ORDER.indexOf(p);
+    const rel = p === sePalace ? '세궁(나)' : getRelation(seElem, PALACE_INFO[p].elem);
+    const flags = {
+      isGong: p === gong,
+      isMa: p === ma,
+      isSamgi: SAMGI_SET.has(heavenStem),
+      rel
+    };
     if (p === 5) {
       palaces[p] = {
-        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[4],
+        num: p, ...PALACE_INFO[p], heavenStem, earthStem, star: STARS[4],
         door: { name: '중궁', type: 'mid', desc: '모든 기운이 모이고 갈라지는 중심축입니다.' },
-        god: '중앙축', hongkuk: kukNum
+        god: '중앙축', hongkuk: kukNum, ...flags
       };
     } else {
       const doorIdx = (ringIdx + lunarD + hourJ) % 8;
       const godIdx = (ringIdx + (isYang ? kukNum : -kukNum) + 16) % 8;
       palaces[p] = {
-        num: p, ...PALACE_INFO[p], stem: STEMS[stemIdx], star: STARS[starIdx],
-        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1
+        num: p, ...PALACE_INFO[p], heavenStem, earthStem, star: STARS[starIdx],
+        door: DOORS[doorIdx], god: GODS[godIdx], hongkuk: ((p + kukNum - 1) % 9) + 1, ...flags
       };
     }
   });
@@ -624,7 +718,7 @@ function calculateQimen() {
   document.getElementById('outMeta').textContent =
     `(음) ${lunarY}년 ${lunarM}월 ${lunarD}일${lunarLeap ? ' (윤달)' : ''} · ` +
     (isUnknown ? '시간 미상(오시 기준)' : `보정 ${String(adjH).padStart(2,'0')}:${String(adjM).padStart(2,'0')} (${JI[hourJ]}시)`);
-  document.getElementById('outKukInfo').textContent = `${kukLabel} · 세궁 ${PALACE_INFO[sePalace].name}`;
+  document.getElementById('outKukInfo').textContent = `${kukLabel} · 세궁 ${PALACE_INFO[sePalace].name}(${seElem})`;
 
   if (!shigaChart) initShigaNow();
   renderGrid();
@@ -670,20 +764,27 @@ function renderGrid() {
       (pNum === selectedPalace ? ' is-selected' : '');
 
     let tags = '';
-    if (pNum === c.sePalace) tags += `<span class="c-tag se">세궁</span>`;
+    if (pNum === c.sePalace) tags += `<span class="c-tag se">세</span>`;
     if (yrPalace && pNum === yrPalace) tags += `<span class="c-tag yr">${displayYear}</span>`;
+    if (p.isGong) tags += `<span class="c-tag gong">공</span>`;
+    if (p.isMa) tags += `<span class="c-tag ma">마</span>`;
+    if (p.isSamgi) tags += `<span class="c-tag sam">삼</span>`;
 
     cell.innerHTML = `
       ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
       <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
+      <div class="cell-rel">${p.rel}</div>
       <div class="cell-god">${p.god}</div>
       <div class="cell-mid">
         <span class="cell-star">${p.star.name}</span>
         <span class="cell-door ${doorCls}">${p.door.name}</span>
       </div>
       <div class="cell-bot">
-        <span class="cell-stem">${p.stem}</span>
-        <span class="cell-num">${p.hongkuk}수</span>
+        <div class="cell-stems">
+          <span>천 ${p.heavenStem}</span>
+          <span class="earth">지 ${p.earthStem}</span>
+        </div>
+        <span class="cell-num" style="color:${NUM_ELEM_COLOR[p.hongkuk]};">${p.hongkuk}수</span>
       </div>
     `;
     cell.addEventListener('click', () => {
@@ -694,12 +795,16 @@ function renderGrid() {
   });
 
   const sel = c.palaces[selectedPalace];
+  const flagTxt = [sel.isGong ? '공망' : '', sel.isMa ? '역마' : '', sel.isSamgi ? '삼기(을·병·정)' : ''].filter(Boolean).join(' · ') || '특수 표기 없음';
   document.getElementById('selectedPalaceBar').innerHTML = `
     <div class="sp-head">
-      <span>선택됨: ${sel.name} (${sel.dir} · ${sel.elem})</span>
+      <span>${sel.name} (${sel.dir} · ${sel.elemLabel} · ${sel.rel})</span>
       <span style="font-size:11px; color:var(--text-muted);">${sel.god} · ${sel.star.name} · ${sel.door.name}</span>
     </div>
-    <div style="font-size:12px; color:var(--text);">${sel.meaning} — ${sel.door.desc}</div>
+    <div style="font-size:12px; color:var(--text);">
+      천반 <strong>${sel.heavenStem}</strong> / 지반 <strong>${sel.earthStem}</strong> · 홍국 <strong>${sel.hongkuk}수</strong> · 표식: <strong>${flagTxt}</strong><br/>
+      ${sel.meaning} — ${sel.door.desc}
+    </div>
   `;
 }
 
@@ -709,10 +814,10 @@ function buildQimenSummaryText() {
   const goodDirs = Object.values(c.palaces).filter(p => p.door.type === 'good').map(p => `${p.dir}(${p.door.name})`);
   const pLines = PALACE_ORDER.map(n => {
     const p = c.palaces[n];
-    return `- ${p.name}(${p.dir}, ${p.elem}): ${p.god} / ${p.star.name} / ${p.door.name} / ${p.stem} / ${p.hongkuk}수`;
+    return `- ${p.name}(${p.dir}, ${p.elemLabel}, ${p.rel}): ${p.god} / ${p.star.name} / ${p.door.name} / 천반${p.heavenStem} 지반${p.earthStem} / ${p.hongkuk}수${p.isGong ? ' [공망]' : ''}${p.isMa ? ' [역마]' : ''}${p.isSamgi ? ' [삼기]' : ''}`;
   }).join('\n');
   return `이름: ${c.name}, 구분: ${c.myeongText}, 연제: ${c.korAge}세
-국수: ${c.kukLabel}, 세궁: ${se.name}(${se.dir}, ${se.god}, ${se.star.name}, ${se.door.name}, ${se.stem})
+국수: ${c.kukLabel}, 세궁: ${se.name}(${se.dir}, ${se.god}, ${se.star.name}, ${se.door.name}, 천반${se.heavenStem})
 3길문 방위: ${goodDirs.join(', ')}
 구궁 배치:\n${pLines}`;
 }
@@ -750,7 +855,7 @@ ${buildQimenSummaryText()}
 반드시 아래 JSON 형식으로만 응답하세요:
 {
   "overview": "세궁 중심의 타고난 그릇과 핵심 기질 분석",
-  "doors": "팔문·구성 조합과 3길문(개·휴·생) 활용 및 흉문 회피 전략",
+  "doors": "팔문·구성 조합, 육친·공망·역마·삼기 작용과 3길문 활용 전략",
   "year2027": "2027년 정미(丁未)년 유년궁 흐름과 방위·타이밍 전략",
   "year2028": "2028년 무신(戊申)년 유년궁 흐름과 대응 전략",
   "year2029": "2029년 기유(己酉)년 유년궁 흐름과 대응 전략"
@@ -1010,7 +1115,16 @@ function renderReport(idx) {
       const doorCls = p.door.type === 'good' ? 'door-good' : (p.door.type === 'bad' ? 'door-bad' : 'door-mid');
       const selCls = pNum === shigaSelected ? 'is-selected' : '';
       const ctrCls = pNum === 5 ? 'is-center' : '';
-      return `<div class="palace-cell ${ctrCls} ${selCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
+      let filterCls = '';
+      if (shigaFilter !== 'all') {
+        filterCls = p.door.name === shigaFilter ? ' is-filter-hit' : ' is-dimmed';
+      }
+      let tags = '';
+      if (p.isGong) tags += `<span class="c-tag gong">공</span>`;
+      if (p.isMa) tags += `<span class="c-tag ma">마</span>`;
+      if (p.isSamgi) tags += `<span class="c-tag sam">삼</span>`;
+      return `<div class="palace-cell ${ctrCls} ${selCls}${filterCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
+        ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
         <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
         <div class="cell-god">${p.god}</div>
         <div class="cell-mid">
@@ -1018,8 +1132,11 @@ function renderReport(idx) {
           <span class="cell-door ${doorCls}">${p.door.name}</span>
         </div>
         <div class="cell-bot">
-          <span class="cell-stem">${p.stem}</span>
-          <span class="cell-num">${p.hongkuk}수</span>
+          <div class="cell-stems">
+            <span>천 ${p.heavenStem}</span>
+            <span class="earth">지 ${p.earthStem}</span>
+          </div>
+          <span class="cell-num" style="color:${NUM_ELEM_COLOR[p.hongkuk]};">${p.hongkuk}수</span>
         </div>
       </div>`;
     }).join('');
@@ -1036,6 +1153,12 @@ function renderReport(idx) {
         </div>
         <button type="button" class="btn-ai" onclick="initShigaNow(); renderReport(5);">지금 시간으로</button>
       </div>
+      <div class="shiga-filter-row">
+        <button type="button" class="filter-btn ${shigaFilter==='all'?'active':''}" onclick="setShigaFilter('all')">전체</button>
+        <button type="button" class="filter-btn ${shigaFilter==='개문'?'active':''}" onclick="setShigaFilter('개문')">계약·이직(개문)</button>
+        <button type="button" class="filter-btn ${shigaFilter==='생문'?'active':''}" onclick="setShigaFilter('생문')">재물·매매(생문)</button>
+        <button type="button" class="filter-btn ${shigaFilter==='휴문'?'active':''}" onclick="setShigaFilter('휴문')">귀인·회복(휴문)</button>
+      </div>
       <div class="shiga-summary">
         <span class="sh-badge">${s.kukLabel} (${JI[s.hourJ]}시)</span>
         <span class="sh-badge good">길문 방위: ${goodDirs.join(' · ')}</span>
@@ -1043,10 +1166,17 @@ function renderReport(idx) {
       <div class="gugung-grid">${gridHtml}</div>
       <div class="selected-palace-bar">
         <div class="sp-head">
-          <span>선택됨: ${sel.name} (${sel.dir} · ${sel.elem})</span>
+          <span>선택됨: ${sel.name} (${sel.dir} · ${sel.elemLabel})</span>
           <span style="font-size:11px; color:var(--text-muted);">${sel.god} · ${sel.star.name} · ${sel.door.name}</span>
         </div>
         <div style="font-size:12px; color:var(--text);">${sel.meaning} — ${sel.door.desc}</div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="qa-input-row">
+          <input type="text" id="shigaQaInput" placeholder="예: 이 시간에 남쪽으로 계약하러 가도 될까요?">
+          <button type="button" class="btn-ai" onclick="askShigaQuestion()">택일 질문</button>
+        </div>
+        <div id="shigaQaBox"></div>
       </div>`;
     return;
   }
@@ -1059,11 +1189,11 @@ function renderReport(idx) {
   if (idx === 0) {
     el.innerHTML = headerHtml + (aiReportData
       ? `<div class="report-section"><h4>1. 명국 총론</h4>${aiReportData.overview}</div>`
-      : `<div class="report-section"><h4>1. 명국 총론</h4>세궁: <strong>${se.name}(${se.dir} · ${se.elem})</strong> / <strong>${se.god} · ${se.star.name} · ${se.door.name}</strong><br/>${se.star.desc}. ${se.door.desc}<br/><br/>상단의 <strong>[✨ 상세 분석 리포트 생성]</strong>을 누르면 상세 풀이가 생성됩니다.</div>`);
+      : `<div class="report-section"><h4>1. 명국 총론</h4>세궁: <strong>${se.name}(${se.dir} · ${se.elemLabel})</strong> / <strong>${se.god} · ${se.star.name} · ${se.door.name}</strong><br/>${se.star.desc}. ${se.door.desc}<br/><br/>상단의 <strong>[✨ 상세 분석 리포트 생성]</strong>을 누르면 상세 풀이가 생성됩니다.</div>`);
   } else if (idx === 1) {
     el.innerHTML = headerHtml + (aiReportData
       ? `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>${aiReportData.doors}</div>`
-      : `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>3길문(적극 활용 방위): <strong>${goodDirs.join(' · ')}</strong><br/>핵심 삼기육의: <strong>${se.stem}</strong></div>`);
+      : `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>3길문(적극 활용 방위): <strong>${goodDirs.join(' · ')}</strong><br/>천반 <strong>${se.heavenStem}</strong> / 지반 <strong>${se.earthStem}</strong></div>`);
   } else if (idx === 2) {
     const y27 = c.palaces[getYearPalace(2027)];
     const y28 = c.palaces[getYearPalace(2028)];
