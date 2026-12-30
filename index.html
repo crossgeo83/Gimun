@@ -49,20 +49,20 @@
     transition: background 0.15s, color 0.15s; accent-color: var(--accent);
   }
   .app-container { width: 100%; max-width: 680px; margin: 0 auto; padding: 12px; }
+
+  /* ================= 공통 와이드 2단 레이아웃 (680px -> 1280px, 1024px~ 1:1 2단) ================= */
+  .result-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
   @media (min-width: 768px) {
     .app-container { max-width: 1280px; padding: 18px 22px; }
     .form-grid { grid-template-columns: 1fr 1fr 1.25fr 1fr; }
   }
-
-  /* 결과 영역 대화면 2단 분할 (자미두수와 동일한 1024px 기준, 평생국·시가기문 동일 비율 1:1) */
-  .result-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
   @media (min-width: 1024px) {
     .result-layout {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
+      align-items: stretch;
       gap: 16px;
     }
-    .result-left { position: sticky; top: 16px; }
+    .tabs { flex-wrap: wrap; overflow-x: visible; }
   }
 
   /* 헤더 */
@@ -170,6 +170,7 @@
   #resultSection.visible { display: block; }
   #captureArea { background: var(--bg); border-radius: 14px; padding: 2px; }
 
+  /* 공통 상단 배너 (전체 너비 100%) */
   .profile-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; flex-wrap: wrap; }
   .profile-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .profile-name { font-size: 16px; font-weight: 800; }
@@ -181,13 +182,13 @@
   .yr-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
-  /* 구궁도 (평생국 & 시가기문 동일 규격 3x3 낙서구궁) */
+  /* 구궁도 (평생국 & 시가기문 완벽 동일 규격 3x3 낙서구궁) */
   .gugung-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     width: 100%;
-    max-width: 580px;
+    max-width: none;
     margin: 0 auto;
     padding-top: 8px;
   }
@@ -196,7 +197,7 @@
     border: 1.5px solid var(--border);
     border-radius: 10px;
     padding: 11px 6px 7px;
-    min-height: 132px;
+    min-height: 136px;
     display: flex; flex-direction: column; justify-content: space-between;
     cursor: pointer; position: relative; min-width: 0; overflow: visible;
     transition: border-color 0.15s, background 0.15s, opacity 0.15s;
@@ -254,18 +255,22 @@
   }
   .sp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--accent); margin-bottom: 4px; flex-wrap: wrap; gap: 4px; }
 
-  /* 시가기문(택일) 탭 컨트롤 */
+  /* 시가기문(택일) 탭 컨트롤 (컴팩트화) */
   .shiga-controls {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: end;
     background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px; margin-bottom: 10px;
+    border-radius: 10px; padding: 8px; margin-bottom: 8px;
   }
-  .shiga-controls .sh-field { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 120px; }
+  @media (max-width: 480px) {
+    .shiga-controls { grid-template-columns: 1fr 1fr; }
+    .shiga-controls button { grid-column: 1 / -1; }
+  }
+  .shiga-controls .sh-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .shiga-controls label { font-size: 11px; }
-  .shiga-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .shiga-filter-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
   .filter-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .filter-btn.active { background: var(--good-fg); color: #fff; border-color: var(--good-fg); }
-  .shiga-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
+  .shiga-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
   .sh-badge { padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
   .sh-badge.good { background: var(--good-bg); color: var(--good-fg); }
 
@@ -383,21 +388,23 @@
 
   <!-- 조회 완료 후 표시되는 결과 영역 -->
   <div id="resultSection">
-    <div class="result-layout">
-      <!-- 좌측: 프로필 배너 + 평생국 구궁도 (이미지 복사 캡처 영역) -->
-      <div class="result-left" id="captureArea">
-        <div class="profile-banner">
-          <div>
-            <div class="profile-name-row">
-              <span class="profile-name" id="outName"></span>
-              <span class="badge-myeong" id="outMyeong"></span>
-              <span class="badge-age" id="outAge"></span>
-            </div>
-            <div class="profile-meta" id="outMeta"></div>
+    <!-- 상단 전체 너비 프로필 배너 (공통 규격) -->
+    <div id="captureArea">
+      <div class="profile-banner">
+        <div>
+          <div class="profile-name-row">
+            <span class="profile-name" id="outName"></span>
+            <span class="badge-myeong" id="outMyeong"></span>
+            <span class="badge-age" id="outAge"></span>
           </div>
-          <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
+          <div class="profile-meta" id="outMeta"></div>
         </div>
+        <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
+      </div>
 
+      <!-- 하단 좌·우 1:1 2단 분할 (공통 규격) -->
+      <div class="result-layout">
+        <!-- 좌측: 평생국 구궁도 -->
         <div class="card" style="margin-bottom:0;">
           <div class="card-title">
             <span>낙서구궁 명국 (육친 · 공망 · 역마 · 삼기)</span>
@@ -413,10 +420,8 @@
           <div class="gugung-grid" id="gugungGrid"></div>
           <div class="selected-palace-bar" id="selectedPalaceBar"></div>
         </div>
-      </div>
 
-      <!-- 우측: 리포트 탭 (시가기문 탭 선택 시 좌측과 동일한 3x3 규격으로 표시) -->
-      <div class="result-right">
+        <!-- 우측: 리포트 탭 (시가기문 탭 선택 시 좌측과 동일한 3x3 규격으로 표시) -->
         <div class="card" style="margin-bottom:0;">
           <div class="card-title">
             <span>기문둔갑 분석 리포트 (2027~2029)</span>
