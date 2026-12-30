@@ -50,15 +50,19 @@
   }
   .app-container { width: 100%; max-width: 680px; margin: 0 auto; padding: 12px; }
   @media (min-width: 768px) {
-    .app-container { max-width: 1180px; padding: 18px 22px; }
+    .app-container { max-width: 1280px; padding: 18px 22px; }
     .form-grid { grid-template-columns: 1fr 1fr 1.25fr 1fr; }
   }
 
-  /* 결과 영역 대화면 2단 분할 */
+  /* 결과 영역 대화면 2단 분할 (자미두수와 동일한 1024px 기준, 평생국·시가기문 동일 비율 1:1) */
   .result-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
-  @media (min-width: 900px) {
-    .result-layout { grid-template-columns: 470px minmax(0, 1fr); align-items: start; gap: 16px; }
-    .result-left { position: sticky; top: 14px; }
+  @media (min-width: 1024px) {
+    .result-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+    }
+    .result-left { position: sticky; top: 16px; }
   }
 
   /* 헤더 */
@@ -105,7 +109,7 @@
   .api-row input { flex: 1; min-width: 180px; }
   .status-msg { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
 
-  /* 입력 폼 (원본 구조 동일 유지) */
+  /* 입력 폼 (공통 규격) */
   .saved-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
   .saved-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
   .saved-chip:hover { border-color: var(--accent); }
@@ -166,7 +170,7 @@
   #resultSection.visible { display: block; }
   #captureArea { background: var(--bg); border-radius: 14px; padding: 2px; }
 
-  .profile-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .profile-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; flex-wrap: wrap; }
   .profile-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .profile-name { font-size: 16px; font-weight: 800; }
   .badge-myeong { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
@@ -177,13 +181,13 @@
   .yr-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
-  /* 구궁도 (3x3 낙서구궁 - 주요 글자 확대 & 오행/길흉 색상) */
+  /* 구궁도 (평생국 & 시가기문 동일 규격 3x3 낙서구궁) */
   .gugung-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     width: 100%;
-    max-width: 600px;
+    max-width: 580px;
     margin: 0 auto;
     padding-top: 8px;
   }
@@ -192,7 +196,7 @@
     border: 1.5px solid var(--border);
     border-radius: 10px;
     padding: 11px 6px 7px;
-    min-height: 128px;
+    min-height: 132px;
     display: flex; flex-direction: column; justify-content: space-between;
     cursor: pointer; position: relative; min-width: 0; overflow: visible;
     transition: border-color 0.15s, background 0.15s, opacity 0.15s;
@@ -213,7 +217,7 @@
   .c-tag.sam { background: #0f766e; }
 
   .cell-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-muted); gap: 2px; }
-  .cell-rel { font-size: 11px; font-weight: 800; text-align: center; border-radius: 5px; padding: 1px 4px; }
+  .cell-rel { font-size: 11px; font-weight: 800; text-align: center; border-radius: 5px; padding: 1px 4px; line-height: 1.35; min-height: 19px; }
   .cell-god { font-size: 11.5px; font-weight: 800; text-align: center; margin: 1px 0; }
   .god-good { color: var(--good-fg); }
   .god-bad  { color: var(--bad-fg); }
@@ -233,9 +237,9 @@
 
   @media (max-width: 390px) {
     .gugung-grid { gap: 4px; }
-    .palace-cell { padding: 9px 4px 5px; min-height: 116px; }
+    .palace-cell { padding: 9px 4px 5px; min-height: 118px; }
     .cell-top { font-size: 9px; }
-    .cell-rel { font-size: 10px; }
+    .cell-rel { font-size: 10px; min-height: 17px; }
     .cell-god { font-size: 10.5px; }
     .cell-star { font-size: 12px; }
     .cell-door { font-size: 11.5px; padding: 1.5px 4px; }
@@ -244,9 +248,9 @@
   }
 
   .selected-palace-bar {
-    margin-top: 10px; padding: 10px 11px;
+    margin-top: 10px; padding: 10px 12px;
     background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; font-size: 12px; word-break: keep-all;
+    border-radius: 10px; font-size: 12.5px; word-break: keep-all;
   }
   .sp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--accent); margin-bottom: 4px; flex-wrap: wrap; gap: 4px; }
 
@@ -265,12 +269,12 @@
   .sh-badge { padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
   .sh-badge.good { background: var(--good-bg); color: var(--good-fg); }
 
-  /* 탭 & 리포트 박스 */
+  /* 탭 & 리포트 박스 (공통 규격: 14px, 7px 12px) */
   .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
-  .tab-btn { padding: 7px 11px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .tab-btn { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .tab-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-  .report-box { font-size: 13.5px; line-height: 1.65; word-break: keep-all; }
-  .report-section { margin-bottom: 10px; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; border-left: 3px solid var(--accent); white-space: pre-wrap; }
+  .report-box { font-size: 14px; line-height: 1.7; word-break: keep-all; }
+  .report-section { margin-bottom: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; border-left: 3px solid var(--accent); white-space: pre-wrap; }
   .report-section h4 { font-size: 13px; margin-bottom: 5px; color: var(--accent); }
 
   .qa-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
@@ -326,7 +330,7 @@
     <div class="status-msg" id="apiStatus"></div>
   </div>
 
-  <!-- 입력창 (원본 구조 동일 유지) -->
+  <!-- 입력창 (공통 규격) -->
   <div class="card">
     <div class="saved-bar" id="savedBar" style="display:none;"></div>
     <div class="form-grid">
@@ -379,24 +383,22 @@
 
   <!-- 조회 완료 후 표시되는 결과 영역 -->
   <div id="resultSection">
-    <div id="captureArea">
-      <div class="profile-banner">
-        <div>
-          <div class="profile-name-row">
-            <span class="profile-name" id="outName"></span>
-            <span class="badge-myeong" id="outMyeong"></span>
-            <span class="badge-age" id="outAge"></span>
-          </div>
-          <div class="profile-meta" id="outMeta"></div>
-        </div>
-        <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
-      </div>
-    </div>
-
     <div class="result-layout">
-      <!-- 좌측: 평생국 구궁도 -->
-      <div class="result-left">
-        <div class="card">
+      <!-- 좌측: 프로필 배너 + 평생국 구궁도 (이미지 복사 캡처 영역) -->
+      <div class="result-left" id="captureArea">
+        <div class="profile-banner">
+          <div>
+            <div class="profile-name-row">
+              <span class="profile-name" id="outName"></span>
+              <span class="badge-myeong" id="outMyeong"></span>
+              <span class="badge-age" id="outAge"></span>
+            </div>
+            <div class="profile-meta" id="outMeta"></div>
+          </div>
+          <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
           <div class="card-title">
             <span>낙서구궁 명국 (육친 · 공망 · 역마 · 삼기)</span>
             <span style="font-size:11px; color:var(--text-muted);" id="outYearLabel">선천 명국 기준</span>
@@ -413,9 +415,9 @@
         </div>
       </div>
 
-      <!-- 우측: 리포트 탭 -->
+      <!-- 우측: 리포트 탭 (시가기문 탭 선택 시 좌측과 동일한 3x3 규격으로 표시) -->
       <div class="result-right">
-        <div class="card">
+        <div class="card" style="margin-bottom:0;">
           <div class="card-title">
             <span>기문둔갑 분석 리포트 (2027~2029)</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1144,9 +1146,12 @@ function renderReport(idx) {
       if (p.isGong) tags += `<span class="c-tag gong">공</span>`;
       if (p.isMa) tags += `<span class="c-tag ma">마</span>`;
       if (p.isSamgi) tags += `<span class="c-tag sam">삼</span>`;
+      // 평생국과 동일한 줄 수·높이를 맞추기 위해 오행(.cell-rel) 슬롯 포함
+      const elemColor = NUM_ELEM_COLOR[pNum] || 'var(--accent)';
       return `<div class="palace-cell ${ctrCls} ${selCls}${filterCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
         ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
         <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
+        <div class="cell-rel" style="color:${elemColor}; background:var(--surface);">${p.elemLabel}</div>
         <div class="cell-god ${getGodClass(p.god)}">${p.god}</div>
         <div class="cell-mid">
           <span class="cell-star">${p.star.name}</span>
@@ -1310,6 +1315,10 @@ function openTimeModal() {
   if (document.getElementById('chkUnknown').checked) return;
   const val = document.getElementById('inTime').value; if (val) { [tempHour, tempMin] = val.split(':').map(Number); } else { tempHour = 12; tempMin = 0; }
   renderTimeLists(); document.getElementById('timeModal').classList.add('open');
+  setTimeout(() => {
+    document.querySelector('#timeHourList .selected')?.scrollIntoView({ block:'center' });
+    document.querySelector('#timeMinList .selected')?.scrollIntoView({ block:'center' });
+  }, 30);
 }
 function closeTimeModal() { document.getElementById('timeModal').classList.remove('open'); }
 function renderTimeLists() {
@@ -1327,6 +1336,9 @@ function setTheme(t, label) {
   document.querySelectorAll('.t-opt').forEach(b => b.classList.toggle('active', b.dataset.t === t));
   document.getElementById('themePopover').classList.remove('open');
 }
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.theme-picker-wrap')) document.getElementById('themePopover')?.classList.remove('open');
+});
 function toggleMode() {
   const isDark = document.body.getAttribute('data-mode') === 'dark';
   document.body.setAttribute('data-mode', isDark ? 'light' : 'dark');
