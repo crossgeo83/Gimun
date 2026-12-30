@@ -9,10 +9,12 @@
 <style>
   :root {
     color-scheme: light;
-    --good-fg: #15803d; --good-bg: rgba(22,163,74,0.12);
-    --bad-fg: #b91c1c;  --bad-bg: rgba(220,38,38,0.12);
+    --good-fg: #15803d; --good-bg: rgba(22,163,74,0.14);
+    --bad-fg: #b91c1c;  --bad-bg: rgba(220,38,38,0.14);
     --gold-fg: #b45309; --gold-bg: rgba(217,119,6,0.14);
-    --el-wood: #15803d; --el-fire: #dc2626; --el-earth: #b45309; --el-metal: #475569; --el-water: #1d4ed8;
+    /* 차분한 오정색 (라이트) */
+    --el-wood: #1f7a4c; --el-fire: #c0392b; --el-earth: #a67c2e; --el-metal: #475569; --el-water: #2256a3;
+    --rel-self: #475569; --rel-out: #0f766e; --rel-wealth: #b45309; --rel-power: #b91c1c; --rel-res: #1d4ed8;
   }
   /* ================= 7가지 테마 ================= */
   body[data-mode="light"][data-theme="blue"]   { --bg:#EAEEF2; --surface:#F9FAFB; --surface-2:#DFE6EC; --border:#BAC6D2; --text:#1E2A36; --text-muted:#546575; --accent:#3B5978; --accent-soft:rgba(59,89,120,0.12);  --accent-fg:#F7F9FB; color-scheme: light; }
@@ -31,10 +33,11 @@
   body[data-mode="dark"][data-theme="green"]  { --bg:#121A16; --surface:#1B2621; --surface-2:#151F1A; --border:#2F453B; --text:#E1EAE5; --text-muted:#8EA89B; --accent:#6E9E89; --accent-soft:rgba(110,158,137,0.18); --accent-fg:#121A16; color-scheme: dark; }
   body[data-mode="dark"][data-theme="purple"] { --bg:#17131A; --surface:#231D29; --surface-2:#1C1721; --border:#3F344A; --text:#EAE3EE; --text-muted:#A695B3; --accent:#9A80AB; --accent-soft:rgba(154,128,171,0.18); --accent-fg:#17131A; color-scheme: dark; }
   body[data-mode="dark"] {
-    --good-fg: #86efac; --good-bg: rgba(34,197,94,0.18);
-    --bad-fg: #fca5a5;  --bad-bg: rgba(239,68,68,0.18);
-    --gold-fg: #fcd34d; --gold-bg: rgba(245,158,11,0.18);
+    --good-fg: #4ade80; --good-bg: rgba(34,197,94,0.18);
+    --bad-fg: #f87171;  --bad-bg: rgba(239,68,68,0.18);
+    --gold-fg: #fbbf24; --gold-bg: rgba(245,158,11,0.18);
     --el-wood: #4ade80; --el-fire: #f87171; --el-earth: #fbbf24; --el-metal: #cbd5e1; --el-water: #60a5fa;
+    --rel-self: #cbd5e1; --rel-out: #2dd4bf; --rel-wealth: #fbbf24; --rel-power: #f87171; --rel-res: #60a5fa;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -174,63 +177,70 @@
   .yr-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
-  /* 구궁도 (3x3 낙서구궁 - 핸드폰 가로 넘침 방지) */
+  /* 구궁도 (3x3 낙서구궁 - 주요 글자 확대 & 오행/길흉 색상) */
   .gugung-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    gap: 6px;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    padding-top: 6px;
+    padding-top: 8px;
   }
   .palace-cell {
     background: var(--surface-2);
     border: 1.5px solid var(--border);
-    border-radius: 9px;
-    padding: 9px 4px 5px;
-    min-height: 110px;
+    border-radius: 10px;
+    padding: 11px 6px 7px;
+    min-height: 128px;
     display: flex; flex-direction: column; justify-content: space-between;
     cursor: pointer; position: relative; min-width: 0; overflow: visible;
     transition: border-color 0.15s, background 0.15s, opacity 0.15s;
   }
   .palace-cell:hover { border-color: var(--accent); }
-  .palace-cell.is-selected { border-color: var(--accent); border-width: 2px; background: var(--accent-soft); }
+  .palace-cell.is-selected { border-color: var(--accent); border-width: 2.5px; background: var(--accent-soft); }
   .palace-cell.is-se { box-shadow: inset 0 0 0 2px var(--gold-fg); }
   .palace-cell.is-center { background: var(--surface); }
   .palace-cell.is-dimmed { opacity: 0.35; }
-  .palace-cell.is-filter-hit { border-color: var(--good-fg); border-width: 2px; box-shadow: 0 0 0 2px var(--good-bg); }
+  .palace-cell.is-filter-hit { border-color: var(--good-fg); border-width: 2.5px; box-shadow: 0 0 0 2px var(--good-bg); }
 
-  .cell-tag-row { display: flex; gap: 2px; flex-wrap: nowrap; position: absolute; top: -7px; right: 3px; z-index: 2; }
-  .c-tag { font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 99px; color: #fff; line-height: 1.25; }
+  .cell-tag-row { display: flex; gap: 2px; flex-wrap: nowrap; position: absolute; top: -8px; right: 4px; z-index: 2; }
+  .c-tag { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; color: #fff; line-height: 1.3; }
   .c-tag.se { background: #b45309; }
   .c-tag.yr { background: var(--accent); }
   .c-tag.gong { background: #64748b; }
   .c-tag.ma { background: #7c3aed; }
   .c-tag.sam { background: #0f766e; }
 
-  .cell-top { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: var(--text-muted); gap: 2px; }
-  .cell-rel { font-size: 9px; font-weight: 800; color: var(--accent); text-align: center; background: var(--accent-soft); border-radius: 4px; padding: 0 3px; }
-  .cell-god { font-size: 10px; font-weight: 800; color: var(--text); text-align: center; margin: 1px 0; }
-  .cell-mid { display: flex; justify-content: space-between; align-items: center; gap: 2px; }
-  .cell-star { font-size: 10.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cell-door { font-size: 9.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+  .cell-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-muted); gap: 2px; }
+  .cell-rel { font-size: 11px; font-weight: 800; text-align: center; border-radius: 5px; padding: 1px 4px; }
+  .cell-god { font-size: 11.5px; font-weight: 800; text-align: center; margin: 1px 0; }
+  .god-good { color: var(--good-fg); }
+  .god-bad  { color: var(--bad-fg); }
+  .god-mid  { color: var(--text-muted); }
+
+  .cell-mid { display: flex; justify-content: space-between; align-items: center; gap: 3px; margin: 2px 0; }
+  .cell-star { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em; }
+  .cell-door { font-size: 13px; font-weight: 900; padding: 2px 6px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; letter-spacing: -0.02em; }
   .door-good { background: var(--good-bg); color: var(--good-fg); }
   .door-bad  { background: var(--bad-bg); color: var(--bad-fg); }
   .door-mid  { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-  .cell-bot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 3px; margin-top: 2px; gap: 2px; }
-  .cell-stems { display: flex; flex-direction: column; line-height: 1.15; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
-  .cell-stems .earth { color: var(--text-muted); font-size: 8.5px; }
-  .cell-num { font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+
+  .cell-bot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 2px; gap: 2px; }
+  .cell-stems { display: flex; flex-direction: column; line-height: 1.15; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .cell-stems .earth { font-size: 9px; font-weight: 700; opacity: 0.78; }
+  .cell-num { font-size: 15px; font-weight: 900; white-space: nowrap; letter-spacing: -0.02em; }
 
   @media (max-width: 390px) {
     .gugung-grid { gap: 4px; }
-    .palace-cell { padding: 8px 3px 4px; min-height: 102px; }
-    .cell-top { font-size: 8.5px; }
-    .cell-star { font-size: 9.5px; }
-    .cell-door { font-size: 8.5px; padding: 1px 3px; }
-    .cell-stems { font-size: 8.5px; }
-    .cell-num { font-size: 9.5px; }
+    .palace-cell { padding: 9px 4px 5px; min-height: 116px; }
+    .cell-top { font-size: 9px; }
+    .cell-rel { font-size: 10px; }
+    .cell-god { font-size: 10.5px; }
+    .cell-star { font-size: 12px; }
+    .cell-door { font-size: 11.5px; padding: 1.5px 4px; }
+    .cell-stems { font-size: 10px; }
+    .cell-num { font-size: 13.5px; }
   }
 
   .selected-palace-bar {
@@ -482,6 +492,25 @@ const NUM_ELEM_COLOR = {
   4: 'var(--el-wood)',  5: 'var(--el-earth)', 6: 'var(--el-metal)',
   7: 'var(--el-metal)', 8: 'var(--el-earth)', 9: 'var(--el-fire)'
 };
+const STEM_ELEM_COLOR = {
+  '무(戊)': 'var(--el-earth)', '기(己)': 'var(--el-earth)',
+  '경(庚)': 'var(--el-metal)', '신(辛)': 'var(--el-metal)',
+  '임(壬)': 'var(--el-water)', '계(癸)': 'var(--el-water)',
+  '정(丁)': 'var(--el-fire)',  '병(丙)': 'var(--el-fire)',
+  '을(乙)': 'var(--el-wood)'
+};
+const REL_STYLE = {
+  '세궁(나)': { color: '#fff', bg: 'var(--gold-fg)' },
+  '비겁': { color: 'var(--rel-self)',   bg: 'rgba(100,116,139,0.16)' },
+  '식상': { color: 'var(--rel-out)',    bg: 'rgba(15,118,110,0.16)' },
+  '재성': { color: 'var(--rel-wealth)', bg: 'rgba(180,83,9,0.16)' },
+  '관성': { color: 'var(--rel-power)',  bg: 'rgba(185,28,28,0.15)' },
+  '인성': { color: 'var(--rel-res)',    bg: 'rgba(29,78,216,0.15)' }
+};
+const GOOD_GODS = new Set(['직부', '태음', '육합', '구천']);
+const BAD_GODS  = new Set(['등사', '백호', '현무']);
+const getGodClass = (g) => GOOD_GODS.has(g) ? 'god-good' : (BAD_GODS.has(g) ? 'god-bad' : 'god-mid');
+
 const DOORS = [
   { name: '휴문', type: 'good', desc: '귀인 조력, 휴식, 회복, 부드러운 협상에 유리합니다.' },
   { name: '생문', type: 'good', desc: '재물 증식, 사업 확장, 새로운 기회 창출에 최적입니다.' },
@@ -749,6 +778,7 @@ function renderGrid() {
     const p = c.palaces[pNum];
     const cell = document.createElement('div');
     const doorCls = p.door.type === 'good' ? 'door-good' : (p.door.type === 'bad' ? 'door-bad' : 'door-mid');
+    const relStyle = REL_STYLE[p.rel] || { color: 'var(--accent)', bg: 'var(--accent-soft)' };
     cell.className = 'palace-cell' +
       (pNum === 5 ? ' is-center' : '') +
       (pNum === c.sePalace ? ' is-se' : '') +
@@ -764,16 +794,16 @@ function renderGrid() {
     cell.innerHTML = `
       ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
       <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
-      <div class="cell-rel">${p.rel}</div>
-      <div class="cell-god">${p.god}</div>
+      <div class="cell-rel" style="color:${relStyle.color}; background:${relStyle.bg};">${p.rel}</div>
+      <div class="cell-god ${getGodClass(p.god)}">${p.god}</div>
       <div class="cell-mid">
         <span class="cell-star">${p.star.name}</span>
         <span class="cell-door ${doorCls}">${p.door.name}</span>
       </div>
       <div class="cell-bot">
         <div class="cell-stems">
-          <span>천 ${p.heavenStem}</span>
-          <span class="earth">지 ${p.earthStem}</span>
+          <span style="color:${STEM_ELEM_COLOR[p.heavenStem] || 'var(--text)'};">천 ${p.heavenStem}</span>
+          <span class="earth" style="color:${STEM_ELEM_COLOR[p.earthStem] || 'var(--text-muted)'};">지 ${p.earthStem}</span>
         </div>
         <span class="cell-num" style="color:${NUM_ELEM_COLOR[p.hongkuk]};">${p.hongkuk}수</span>
       </div>
@@ -793,7 +823,7 @@ function renderGrid() {
       <span style="font-size:11px; color:var(--text-muted);">${sel.god} · ${sel.star.name} · ${sel.door.name}</span>
     </div>
     <div style="font-size:12px; color:var(--text);">
-      천반 <strong>${sel.heavenStem}</strong> / 지반 <strong>${sel.earthStem}</strong> · 홍국 <strong>${sel.hongkuk}수</strong> · 표식: <strong>${flagTxt}</strong><br/>
+      천반 <strong style="color:${STEM_ELEM_COLOR[sel.heavenStem] || 'var(--text)'};">${sel.heavenStem}</strong> / 지반 <strong style="color:${STEM_ELEM_COLOR[sel.earthStem] || 'var(--text)'};">${sel.earthStem}</strong> · 홍국 <strong style="color:${NUM_ELEM_COLOR[sel.hongkuk]};">${sel.hongkuk}수</strong> · 표식: <strong>${flagTxt}</strong><br/>
       ${sel.meaning} — ${sel.door.desc}
     </div>
   `;
@@ -1117,15 +1147,15 @@ function renderReport(idx) {
       return `<div class="palace-cell ${ctrCls} ${selCls}${filterCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
         ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
         <div class="cell-top"><span>${p.name}</span><span>${p.dir}</span></div>
-        <div class="cell-god">${p.god}</div>
+        <div class="cell-god ${getGodClass(p.god)}">${p.god}</div>
         <div class="cell-mid">
           <span class="cell-star">${p.star.name}</span>
           <span class="cell-door ${doorCls}">${p.door.name}</span>
         </div>
         <div class="cell-bot">
           <div class="cell-stems">
-            <span>천 ${p.heavenStem}</span>
-            <span class="earth">지 ${p.earthStem}</span>
+            <span style="color:${STEM_ELEM_COLOR[p.heavenStem] || 'var(--text)'};">천 ${p.heavenStem}</span>
+            <span class="earth" style="color:${STEM_ELEM_COLOR[p.earthStem] || 'var(--text-muted)'};">지 ${p.earthStem}</span>
           </div>
           <span class="cell-num" style="color:${NUM_ELEM_COLOR[p.hongkuk]};">${p.hongkuk}수</span>
         </div>
@@ -1184,7 +1214,7 @@ function renderReport(idx) {
   } else if (idx === 1) {
     el.innerHTML = headerHtml + (aiReportData
       ? `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>${aiReportData.doors}</div>`
-      : `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>3길문(적극 활용 방위): <strong>${goodDirs.join(' · ')}</strong><br/>천반 <strong>${se.heavenStem}</strong> / 지반 <strong>${se.earthStem}</strong></div>`);
+      : `<div class="report-section"><h4>2. 팔문·구성 핵심</h4>3길문(적극 활용 방위): <strong>${goodDirs.join(' · ')}</strong><br/>천반 <strong style="color:${STEM_ELEM_COLOR[se.heavenStem] || 'var(--text)'};">${se.heavenStem}</strong> / 지반 <strong style="color:${STEM_ELEM_COLOR[se.earthStem] || 'var(--text)'};">${se.earthStem}</strong></div>`);
   } else if (idx === 2) {
     const y27 = c.palaces[getYearPalace(2027)];
     const y28 = c.palaces[getYearPalace(2028)];
