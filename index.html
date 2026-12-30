@@ -59,7 +59,7 @@
   @media (min-width: 1024px) {
     .result-layout {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: stretch;
+      align-items: start;
       gap: 16px;
     }
     .tabs { flex-wrap: wrap; overflow-x: visible; }
@@ -178,7 +178,16 @@
   .badge-age { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
   .profile-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-  .year-switch { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  /* 상단 고정 탭 바 (전체 너비) */
+  .top-tabs-card { padding: 12px 14px; margin-bottom: 12px; }
+  .top-tabs-card .card-title { margin-bottom: 8px; }
+  .top-tabs-card .tabs { margin-bottom: 0; padding-bottom: 2px; }
+
+  /* 좌·우 카드 상단 컨트롤 줄 높이 통일 */
+  .panel-top-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    min-height: 38px; margin-bottom: 10px;
+  }
   .yr-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
@@ -255,22 +264,21 @@
   }
   .sp-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--accent); margin-bottom: 4px; flex-wrap: wrap; gap: 4px; }
 
-  /* 시가기문(택일) 탭 컨트롤 (컴팩트화) */
-  .shiga-controls {
-    display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: end;
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px; margin-bottom: 8px;
+  /* 시가기문(택일) 상단 1줄 컨트롤 (평생국 연도 버튼과 높이 일치) */
+  .shiga-inline-controls {
+    display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; width: 100%;
   }
-  @media (max-width: 480px) {
-    .shiga-controls { grid-template-columns: 1fr 1fr; }
-    .shiga-controls button { grid-column: 1 / -1; }
+  .shiga-inline-controls input[type="date"],
+  .shiga-inline-controls input[type="time"] {
+    padding: 5px 8px; font-size: 12px; border-radius: 8px; min-width: 0; flex: 1;
   }
-  .shiga-controls .sh-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .shiga-controls label { font-size: 11px; }
-  .shiga-filter-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .shiga-inline-controls .btn-ai {
+    padding: 6px 10px; font-size: 11.5px; flex-shrink: 0;
+  }
+  .shiga-filter-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; margin-bottom: 6px; }
   .filter-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .filter-btn.active { background: var(--good-fg); color: #fff; border-color: var(--good-fg); }
-  .shiga-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+  .shiga-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
   .sh-badge { padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
   .sh-badge.good { background: var(--good-bg); color: var(--good-fg); }
 
@@ -388,8 +396,8 @@
 
   <!-- 조회 완료 후 표시되는 결과 영역 -->
   <div id="resultSection">
-    <!-- 상단 전체 너비 프로필 배너 (공통 규격) -->
     <div id="captureArea">
+      <!-- 1. 상단 전체 너비 프로필 배너 (고정) -->
       <div class="profile-banner">
         <div>
           <div class="profile-name-row">
@@ -402,7 +410,26 @@
         <div class="profile-meta" id="outKukInfo" style="font-weight:700; color:var(--accent);"></div>
       </div>
 
-      <!-- 하단 좌·우 1:1 2단 분할 (공통 규격) -->
+      <!-- 2. 상단 전체 너비 리포트 헤더 + 6탭 바 (고정, 탭 클릭해도 아래 카드 위치 안 흔들림) -->
+      <div class="card top-tabs-card">
+        <div class="card-title">
+          <span>기문둔갑 분석 리포트 (2027~2029)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-icon" id="btnCopyAi" onclick="copyAiReportText()">📋 리포트 복사</button>
+            <button class="btn-ai" id="btnGenAi" onclick="generateAiReport()">✨ 상세 분석 리포트 생성</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab(0, this)">1. 명국 총론</button>
+          <button class="tab-btn" onclick="showTab(1, this)">2. 팔문·구성 핵심</button>
+          <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위</button>
+          <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
+          <button class="tab-btn" onclick="showTab(4, this)">5. 개운 항목</button>
+          <button class="tab-btn" onclick="showTab(5, this)">6. 시가기문(택일)</button>
+        </div>
+      </div>
+
+      <!-- 3. 하단 좌·우 1:1 고정 2단 분할 (평생국 & 시가기문 시작 높이 완벽 일치) -->
       <div class="result-layout">
         <!-- 좌측: 평생국 구궁도 -->
         <div class="card" style="margin-bottom:0;">
@@ -410,7 +437,7 @@
             <span>낙서구궁 명국 (육친 · 공망 · 역마 · 삼기)</span>
             <span style="font-size:11px; color:var(--text-muted);" id="outYearLabel">선천 명국 기준</span>
           </div>
-          <div class="year-switch">
+          <div class="panel-top-row">
             <button class="yr-btn active" onclick="setDisplayYear(0, this)">선천</button>
             <button class="yr-btn" onclick="setDisplayYear(2027, this)">2027 정미</button>
             <button class="yr-btn" onclick="setDisplayYear(2028, this)">2028 무신</button>
@@ -421,23 +448,8 @@
           <div class="selected-palace-bar" id="selectedPalaceBar"></div>
         </div>
 
-        <!-- 우측: 리포트 탭 (시가기문 탭 선택 시 좌측과 동일한 3x3 규격으로 표시) -->
+        <!-- 우측: 리포트 / 시가기문 -->
         <div class="card" style="margin-bottom:0;">
-          <div class="card-title">
-            <span>기문둔갑 분석 리포트 (2027~2029)</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn-icon" id="btnCopyAi" onclick="copyAiReportText()">📋 리포트 복사</button>
-              <button class="btn-ai" id="btnGenAi" onclick="generateAiReport()">✨ 상세 분석 리포트 생성</button>
-            </div>
-          </div>
-          <div class="tabs">
-            <button class="tab-btn active" onclick="showTab(0, this)">1. 명국 총론</button>
-            <button class="tab-btn" onclick="showTab(1, this)">2. 팔문·구성 핵심</button>
-            <button class="tab-btn" onclick="showTab(2, this)">3. 3년 유년·방위</button>
-            <button class="tab-btn" onclick="showTab(3, this)">4. 추가 항목 Q&A</button>
-            <button class="tab-btn" onclick="showTab(4, this)">5. 개운 항목</button>
-            <button class="tab-btn" onclick="showTab(5, this)">6. 시가기문(택일)</button>
-          </div>
           <div id="reportContent" class="report-box"></div>
         </div>
       </div>
@@ -1151,7 +1163,6 @@ function renderReport(idx) {
       if (p.isGong) tags += `<span class="c-tag gong">공</span>`;
       if (p.isMa) tags += `<span class="c-tag ma">마</span>`;
       if (p.isSamgi) tags += `<span class="c-tag sam">삼</span>`;
-      // 평생국과 동일한 줄 수·높이를 맞추기 위해 오행(.cell-rel) 슬롯 포함
       const elemColor = NUM_ELEM_COLOR[pNum] || 'var(--accent)';
       return `<div class="palace-cell ${ctrCls} ${selCls}${filterCls}" onclick="shigaSelected=${pNum}; renderReport(5);">
         ${tags ? `<div class="cell-tag-row">${tags}</div>` : ''}
@@ -1172,27 +1183,18 @@ function renderReport(idx) {
       </div>`;
     }).join('');
 
+    // 좌측 평생국과 동일한 순서: 제목 -> 1줄 컨트롤 -> 3x3 구궁도 -> 선택된 궁 설명
     el.innerHTML = `
-      <div class="shiga-controls">
-        <div class="sh-field">
-          <label>택일 날짜</label>
+      <div class="card-title">
+        <span>시가기문 택일 (${s.kukLabel})</span>
+        <span style="font-size:11px; color:var(--text-muted);">${JI[s.hourJ]}시 기준</span>
+      </div>
+      <div class="panel-top-row">
+        <div class="shiga-inline-controls">
           <input type="date" id="shigaDateInput" value="${shigaDate}" onchange="updateShigaFromInputs()">
-        </div>
-        <div class="sh-field">
-          <label>택일 시간</label>
           <input type="time" id="shigaTimeInput" value="${shigaTime}" onchange="updateShigaFromInputs()">
+          <button type="button" class="btn-ai" onclick="initShigaNow(); renderReport(5);">지금</button>
         </div>
-        <button type="button" class="btn-ai" onclick="initShigaNow(); renderReport(5);">지금 시간으로</button>
-      </div>
-      <div class="shiga-filter-row">
-        <button type="button" class="filter-btn ${shigaFilter==='all'?'active':''}" onclick="setShigaFilter('all')">전체</button>
-        <button type="button" class="filter-btn ${shigaFilter==='개문'?'active':''}" onclick="setShigaFilter('개문')">계약·이직(개문)</button>
-        <button type="button" class="filter-btn ${shigaFilter==='생문'?'active':''}" onclick="setShigaFilter('생문')">재물·매매(생문)</button>
-        <button type="button" class="filter-btn ${shigaFilter==='휴문'?'active':''}" onclick="setShigaFilter('휴문')">귀인·회복(휴문)</button>
-      </div>
-      <div class="shiga-summary">
-        <span class="sh-badge">${s.kukLabel} (${JI[s.hourJ]}시)</span>
-        <span class="sh-badge good">길문 방위: ${goodDirs.join(' · ')}</span>
       </div>
       <div class="gugung-grid">${gridHtml}</div>
       <div class="selected-palace-bar">
@@ -1202,13 +1204,20 @@ function renderReport(idx) {
         </div>
         <div style="font-size:12px; color:var(--text);">${sel.meaning} — ${sel.door.desc}</div>
       </div>
-      <div style="margin-top:12px;">
-        <div class="qa-input-row">
-          <input type="text" id="shigaQaInput" placeholder="예: 이 시간에 남쪽으로 계약하러 가도 될까요?">
-          <button type="button" class="btn-ai" onclick="askShigaQuestion()">택일 질문</button>
-        </div>
-        <div id="shigaQaBox"></div>
-      </div>`;
+      <div class="shiga-filter-row">
+        <button type="button" class="filter-btn ${shigaFilter==='all'?'active':''}" onclick="setShigaFilter('all')">전체</button>
+        <button type="button" class="filter-btn ${shigaFilter==='개문'?'active':''}" onclick="setShigaFilter('개문')">계약·이직(개문)</button>
+        <button type="button" class="filter-btn ${shigaFilter==='생문'?'active':''}" onclick="setShigaFilter('생문')">재물·매매(생문)</button>
+        <button type="button" class="filter-btn ${shigaFilter==='휴문'?'active':''}" onclick="setShigaFilter('휴문')">귀인·회복(휴문)</button>
+      </div>
+      <div class="shiga-summary">
+        <span class="sh-badge good">길문 방위: ${goodDirs.join(' · ')}</span>
+      </div>
+      <div class="qa-input-row" style="margin-bottom:0;">
+        <input type="text" id="shigaQaInput" placeholder="예: 이 시간에 남쪽으로 계약하러 가도 될까요?">
+        <button type="button" class="btn-ai" onclick="askShigaQuestion()">택일 질문</button>
+      </div>
+      <div id="shigaQaBox" style="margin-top:8px;"></div>`;
     return;
   }
   if (!currentChart) return;
