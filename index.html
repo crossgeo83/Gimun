@@ -183,10 +183,10 @@
   .top-tabs-card .card-title { margin-bottom: 8px; }
   .top-tabs-card .tabs { margin-bottom: 0; padding-bottom: 2px; }
 
-  /* 좌·우 카드 상단 컨트롤 줄 높이 통일 */
+  /* 좌·우 카드 상단 컨트롤 줄 높이 38px 고정 통일 */
   .panel-top-row {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    min-height: 38px; margin-bottom: 10px;
+    height: 38px; min-height: 38px; margin-bottom: 10px;
   }
   .yr-btn { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .yr-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
@@ -287,6 +287,11 @@
   .tab-btn { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .tab-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
   .report-box { font-size: 14px; line-height: 1.7; word-break: keep-all; }
+  /* 우측 카드 내부 제목·컨트롤 줄 수평 정렬 보정 */
+  .report-box .card-title,
+  .report-box .panel-top-row {
+    line-height: 1.5;
+  }
   .report-section { margin-bottom: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 10px; border-left: 3px solid var(--accent); white-space: pre-wrap; }
   .report-section h4 { font-size: 13px; margin-bottom: 5px; color: var(--accent); }
 
